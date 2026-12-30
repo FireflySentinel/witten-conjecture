@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,mathrsfs}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem,url}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\Spinc}{\mathrm{Spin}^c}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\pd}{\operatorname{PD}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Str}{\operatorname{str}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\del}{\partial}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ov}{\overline}
+\title{Superconformal simple type and the number of\\ Seiberg--Witten basic classes}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the superconformal simple type conjecture of Mari\~no, Moore and Peradze for closed four-manifolds with $b^+>1$, allowing arbitrary first Betti number. In the presence of first cohomology, a trace calculation for a nonseparating hypersurface eliminates the contributions of cup products to the monopole formula. We determine the universal series needed in that formula and extract the vanishing identities by taking residues. We also construct, for every even $q\ge6$, a four-manifold with $H_1=\Z/3$, $\chi_h=q$ and $c_1^2=0$ having exactly two pairs of integral basic classes. This disproves the proposed lower bound $\lfloor(\chi_h-c_1^2)/2\rfloor$ for a nonempty set of integral basic classes. The bound holds whenever the Seiberg--Witten series in real cohomology is nonzero.
+\end{abstract}
+
+\section{Introduction}
+
+The superconformal simple type conjecture arose from the behavior of the Donaldson--Witten function at a collision of singular fibers in a family of elliptic curves. Mari\~no, Moore and Peradze~\cite[\S\S6--8]{MMP} found a sufficient condition for regularity in terms of the first few Taylor coefficients of a signed Seiberg--Witten series. They conjectured that this condition always holds and used it to bound the number of basic classes of a four-manifold. The vanishing and the bound involve two different uses of a basic class. In a Taylor coefficient it enters by its pairings with surfaces. As the determinant of a $\Spinc$ structure it also has integral information invisible to all these pairings.
+
+Let $X$ be a closed, connected, oriented smooth four-manifold with $b^+(X)>1$. Fix a homology orientation. Write
+\[
+ q=\chi_h(X)=\frac{\chi(X)+\sigma(X)}4,\qquad
+ s=c_1^2(X)=2\chi(X)+3\sigma(X),\qquad c=q-s .
+\]
+We use Poincar\'e duality to identify surface classes and two-dimensional cohomology classes when taking products. Write $Q$ for the intersection form and $Q(h)=Q(h,h)$. Put $K_{\s}=c_1(\det W^+_{\s})$ for a $\Spinc$ structure $\s$ and
+\[
+ d_{\s}=\frac{K_{\s}^2-s}{4}.
+\]
+Let $\SW_{X,\s}$ be the Seiberg--Witten invariant on $\Z[U]\otimes\bigwedge^*(H_1(X;\Z)/\Tor)$, where $U$ is the point class of degree two. Its numerical value $\SW_X(\s)$ is the evaluation on $U^{d_{\s}/2}$ if $d_{\s}$ is even and nonnegative, and zero otherwise. He, Li and Wang~\cite[Theorem~1.2]{HLW} proved
+\begin{equation}\label{point}
+ \SW_{X,\s}(U a)=0
+\end{equation}
+for every $a$. In particular $\SW_X(\s)\ne0$ implies $K_{\s}^2=s$, the Seiberg--Witten simple type condition. It also implies $q\in\Z$, since the Dirac index is then $q$.
+
+For a characteristic integral class $w$ set
+\begin{equation}\label{series}
+ \eps(w,K)=(-1)^{(w^2+wK)/2},\qquad
+ \mathcal S_X^w(h)=\sum_{\s}\eps(w,K_{\s})\,\SW_X(\s)\exp(K_{\s}h).
+\end{equation}
+Write $M_i$ for the $i$th moment, obtained by replacing the exponential with $(K_{\s}h)^i$.
+In constructing bundles we use an integral lift of $w_2(X)$ for $w$. This suffices even if one defines a characteristic element by the intersection form alone. Any other such element differs from this lift by $2b$ plus torsion by unimodularity, and the whole series changes by the common factor $(-1)^{b^2}$.
+
+\begin{theorem}\label{main}
+Every such $X$ is of superconformal simple type. For every characteristic $w$,
+\[
+ M_i(h)=0\qquad (0\le i\le c-4,\ h\in H_2(X;\R)).
+\]
+\end{theorem}
+
+In the notation of~\cite[(6.8)--(6.9), (6.20)]{MMP}, $2\lambda=K$ and $2\lambda_0=w$. The phase is exactly $\eps(w,K)$, and polarization of $M_i$ gives the multilinear relation there up to the factor $2^i$. Thus \Cref{main} proves Conjecture~7.8.1 of~\cite{MMP}, with the range of $b_1$ and $\chi_h$ allowed there. When the numerical invariants vanish, the series is zero. In all other cases conjugation of structures gives
+\begin{equation}\label{parity}
+ \mathcal S_X^w(-h)=(-1)^c\mathcal S_X^w(h).
+\end{equation}
+Indeed the conjugation sign of the numerical invariant is $(-1)^q$, and $w K_{\s}\equiv s\bmod 2$ on its support. Equivalently, the series has order at least $c-3$ at the origin.
+
+For standard four-manifolds, those with $b_1=0$ and odd $b^+\ge3$, Feehan and Leness~\cite[Theorem~1.1]{FLsc} deduced the vanishing from a hypothesis on local gluing maps. The standard case also follows from~\cite[Proposition~2.1(i) and Lemma~2.2]{Gu} by blowing up. Two features change for general $X$. In positive dimension even after \eqref{point} the Seiberg--Witten invariant can still be nonzero on a product of loops. Moreover the level $2q-3$ used in the standard case can be negative. We treat these issues separately.
+
+Let $V_X=H^1(X;\R)$ and let a bar over an integral cohomology class denote its real image. For $a=\bar K_{\s}$ and $d=(a^2-s)/4\ge0$, define $m_a\in\bigwedge^d V_X$ by
+\[
+ \pair{\gamma_1\wedge\cdots\wedge\gamma_d}{m_a}
+   =\sum_{\bar K_{\s}=a}\SW_{X,\s}(\gamma_1\cdots\gamma_d).
+\]
+For $h\in H^2(X;\R)$ let $\omega_h\in\bigwedge^2 V_X^*$ be the alternating form $(v,v')\mapsto\int_X h\,v\,v'$.
+
+\begin{theorem}\label{cup}
+If $d\ge2$ then $\iota_{\omega_h}m_a=0$ for all $h\in H^2(X;\R)$.
+\end{theorem}
+
+To see the role of this assertion, consider the universal line over the product of $X$ with an abelian moduli space. Its mixed first Chern class is pulled back from the Poincar\'e line on the product of $X$ with the Picard torus. Integrating its square against a surface gives exactly the form $\omega_h$, up to a factor. Such classes occur in both the families index and the local contributions of ideal instantons. Theorem~\ref{cup} eliminates them under pairing. In its proof we cut $X$ along a hypersurface and weight each trajectory by a power of a variable recording its change of lift. One loop insertion differentiates the weights. A loop crossing the cut gives an additional term involving the derivative of the point operator. The traces of positive powers of that operator, with the cobordism map, vanish by \eqref{point}.
+
+For the second issue we vary the determinant in the $\SO(3)$ monopole equations. This changes the level of each structure. We determine the dependence on the level by evaluating the identities on the examples used in~\cite{Gu,FLexamples}. After a change of variable the sum of the link pairings becomes the residue of a rational differential. The other residues give relations among successive moments, including when $q\le1$.
+
+Finally put
+\begin{equation}\label{support}
+ B(X)=\{K_{\s}:\SW_X(\s)\ne0\},\qquad
+ A(a)=\sum_{\bar K_{\s}=a}\SW_X(\s),\qquad
+ B_{\R}(X)=\{a:A(a)\ne0\}.
+\end{equation}
+Here $B(X)$ is the integral set of~\cite[(2.1)]{FLsc}. The signs in \eqref{series} are constant over each $a$.
+
+\begin{theorem}\label{count}
+If $B_{\R}(X)\ne\varnothing$, then
+\[
+ |B(X)/\{\pm1\}|\ \ge\ |B_{\R}(X)/\{\pm1\}|\ \ge\ \lfloor c/2\rfloor .
+\]
+For every even integer $q\ge6$ there is a standard four-manifold $X_q$ with
+\[
+ H_1(X_q;\Z)=\Z/3,\quad \chi_h(X_q)=q,\quad s=0,\quad
+ |B(X_q)/\{\pm1\}|=2,\quad B_{\R}(X_q)=\varnothing .
+\]
+\end{theorem}
+
+The second assertion contradicts the bound of~\cite[Theorem~8.1.1]{MMP} for the nonempty integral support, even with no two-torsion and with an arbitrarily large value of $c$. The same count occurs in~\cite[Corollary~1.2]{FLsc}, where the premise is a monopole link pairing formula. We discuss the numerical formula in \Cref{sec:link}. The examples distinguish integral classes with different determinants. Each of their four determinants comes from a unique structure.
+
+We begin with the count in \Cref{sec:count}. The proof of \Cref{cup} occupies \Cref{sec:trace}. In \Cref{sec:link} we obtain the identities for the signed series, and in \Cref{sec:calibration,sec:residue} we determine their coefficients and prove \Cref{main}.
+
+\section{Integral classes and real exponents}\label{sec:count}
+
+\subsection{The bound}
+
+Suppose that $\mathcal S_X^w$ is nonzero, and choose one $a_i$ from each sign orbit of $B_{\R}(X)$. The argument in~\cite[\S8.1]{MMP} applies to this collection. Indeed, choose $h$ so that $(a_i h)^2$ are distinct, with $a_i h\ne0$ for $a_i\ne0$. The two members of a nontrivial orbit contribute equally to each moment of parity $c$. For $c$ odd the zero form has coefficient zero by \eqref{parity}, and for $c$ even its coefficient, if present, is taken just once. Consequently, for $c\ge4$, \Cref{main} gives
+\[
+ \sum_i b_i ((a_i h)^2)^j=0,\qquad 0\le j\le \lfloor c/2\rfloor-2,
+\]
+where every $b_i$ is nonzero. For odd $c$ it includes a factor $a_i h$. A square Vandermonde submatrix would give a contradiction if the number of orbits were at most $\lfloor c/2\rfloor-1$. This proves the bound, which is immediate for $c<4$. Every real orbit so counted is represented by an integral one.
+
+\subsection{A torus with torsion image}
+
+Let $P$ be an oriented pair of pants with oriented boundary circles $a,b,\lambda$, so $a+b+\lambda=0$. In $S^1_f\times P$ fill the first two boundary tori along
+\[
+ f-3a,\qquad f+3b .
+\]
+Here and below a subscript on a circle also denotes its oriented generator. Write $N$ for the resulting three-manifold. This is the Seifert manifold with two opposite filling coefficients used in~\cite[\S7.1]{RR}. The presentation gives
+\[
+ H_1(N;\Z)=\Z a\oplus(\Z/3)\lambda,\qquad f=3a.
+\]
+The solid torus cores, oriented to project positively to the free quotient, are $a$ and $-b=a+\lambda$. The remaining boundary has basis $f,\lambda$. Since $\partial N$ is a torus, $\chi(N)=0$, and $H_2(N;\Z)=0$ by its rank and Poincar\'e--Lefschetz duality.
+
+Take the simply connected elliptic surface $E(q)$ with a section and no multiple fibers, with regular fiber $F$. Set
+\[
+ W_q=E(q)\setminus\operatorname{int}(\nu F),\qquad Z=S^1_u\times N.
+\]
+Use the product framing at $F$, an oriented basis $p_1,p_2$ of $F$, and the positive normal meridian $\mu$. The manifold $X_q$ is obtained by gluing $W_q$ to $Z$ by the torus map
+\begin{equation}\label{gluemap}
+ (p_1,p_2,\mu)\longmapsto(u,\lambda,-f).
+\end{equation}
+With the product orientation on $S^1_u\times S^1_f\times P$ this reverses the boundary orientation. Indeed the positive boundary bases on the two sides are $(p_1,p_2,-\mu)$ and $(u,f,\lambda)$. The two-torus parallel to $F$ will become torsion. The different two-torus $S^1_u\times S^1_f$ will support the class used in the gluing theorem.
+
+Reattaching $\nu F$ divides $\pi_1(W_q)$ by the normal subgroup generated by $\mu$. The section punctured at $F$ already bounds $\mu$ in $W_q$, so $\pi_1(W_q)=1$. With paths to the three boundary circles chosen in their cyclic order,
+\[
+ \pi_1(N)=\langle a,b,\lambda,f\mid ab\lambda=1,\ f\text{ central},\ f=a^3=b^{-3}\rangle .
+\]
+The gluing kills $u,\lambda,f$, leaving $\pi_1(X_q)=\Z/3$ generated by $a$. In particular $H_1(X_q;\Z)=\Z/3$.
+
+The map $H_2(\partial W_q;\Z)\to H_2(W_q;\Z)$ is injective since $H^1(W_q;\Z)=0$. Its cokernel is torsion free, being a subgroup of $H^2(W_q;\Z)$. It follows from Mayer--Vietoris that
+\[
+ H_2(Z;\Z)=\Z[u\times a]\oplus(\Z/3)[u\times\lambda]\ \longrightarrow\ H_2(X_q;\Z)
+\]
+is injective with torsion-free cokernel. Indeed the remaining term in the cokernel is a subgroup of $H_1(\partial W_q;\Z)$. In group rings we denote the Poincar\'e duals of the two indicated classes multiplicatively by $t$ and $r$, respectively. The free generator has square zero, as is also seen using a push-off in $N$. Additivity of the Euler characteristic and signature gives
+\[
+ \chi(X_q)=12q,\qquad \sigma(X_q)=-8q,\qquad b^+(X_q)=2q-1.
+\]
+The signature of $Z$ is zero by reflection of the first circle.
+
+\subsection{The integral gluing calculation}
+
+We use the relative Seiberg--Witten invariant of Taubes~\cite[pp.~444--445, Theorems~2.5 and 2.7]{Taubes}. In its group ring, the coefficient of a relative class $z$ is the sum over the structures with that relative lift of the determinant. In particular we use the convolution over integral classes in~\cite[Theorems~3.2--3.3]{Ni}. The maps on the exponents are induced, in homology, by inclusion. Choices of homology orientation affect the calculation by one overall sign.
+
+Let $a^*\in H^1(N;\Z)$ take value one on $a$ and $u^*$ be the positive generator from $S^1_u$. On $Z$ use $\varpi=u^* a^*$. It evaluates to three on $u\times f$, including on both filling tori after taking the product with $S^1_u$. It extends to $X_q$ since $H^2(W_q;\Z)\to H^2(\partial W_q;\Z)$ is onto. The resulting single class restricts nontrivially to every cutting torus. On $W_q$ the permitted real classes form the complement of a codimension-three subspace, hence are connected. By deformation invariance, the relative series on $W_q$ is the elliptic complement series of~\cite[p.~445]{Taubes}. By \eqref{gluemap} the parallel fiber maps to $u\times\lambda$, so the image of the series is
+\[
+ (r-r^{-1})^{q-1}.
+\]
+
+For an oriented core two-torus of positive $\varpi$-area with variable $v$, the cap $T^2\times D^2$ has series $\mathscr D(v)=v/(1-v^2)$, expanded in positive powers. We claim that the relative series of $T^2\times P$ is $\pm \mathscr D(v)^{-1}$, where $v$ corresponds to the oriented $T^2$. To see that no other variables occur, deform the perturbing class to one pulled back from a positive area form on $T^2$. Throughout the straight-line deformation it has positive pairing with the fiber at every boundary component. The group $\mathrm{SL}_2(\Z)$ acting on the torus now preserves the class. Every nonzero component in $H_1(T^2;\Z)\otimes H_1(P;\Z)$ has an infinite orbit at fixed pairing, by the two elementary shears. Invariance of the support and finiteness below any given pairing exclude such an orbit. The only remaining summand in $H_2(T^2\times P;\Z)$ is generated by the fiber. Capping two holes by ordinary product disks gives $T^2\times D^2$. The claim follows by dividing its series by $\mathscr D(v)^2$.
+
+In the actual fillings $v=t^3$, while the core variables of the caps are $t$ and $tr$. They have positive pairing, so the expansions just specified agree. Writing $\mathscr P_{X_q}$ for the sum of the numerical invariants in the integral determinant group ring, we get
+\begin{equation}\label{seriesexample}
+ \mathscr P_{X_q}=\pm(r-r^2)^{q-1}\frac{\mathscr D(t)\mathscr D(tr)}{\mathscr D(t^3)}
+               =\pm(r-r^2)^{q-1}(t^{-1}r-tr^2).
+\end{equation}
+For the second equality put $x=t^2$ and use
+\[
+ (1-x)(1-rx)(1-r^2x)=1-x^3+(x^2-x)(1+r+r^2).
+\]
+Multiplication by $r-r^2$ kills the last summand. This calculation takes place in the ring of Laurent series in $t$ with coefficients in $\Z[r]/(r^3-1)$, with the resulting polynomial interpreted in the closed manifold. In particular it requires no division by $r-r^2$.
+
+By the universal coefficient theorem $H^2(X_q;\Z)$ has no two-torsion. The determinant distinguishes all $\Spinc$ structures since twisting by a line of class $b$ adds $2b$. Thus \eqref{seriesexample} gives their individual invariants. For even $q$ the identity $(r-r^2)^3=-3(r-r^2)$ gives, up to sign,
+\[
+ \mathscr P_{X_q}=(-3)^{(q-2)/2}\big(t^{-1}(r^2-1)+t(r-1)\big).
+\]
+All four determinants have square zero. They form two orbits under inversion. Their real images form one sign orbit, and the total coefficient is zero at each of its two exponents. The characteristic signs do not affect either cancellation. In particular every moment vanishes on these examples independently of \Cref{main}. This proves the second assertion of \Cref{count}.
+
+For the two determinants $t$ and $tr$ the factor involving their difference in~\cite[(8.5)--(8.6)]{MMP} vanishes identically. Nondegeneracy of the intersection form identifies their real images, while their difference in integral cohomology has order three.
+
+\section{Loop insertions at a nonseparating hypersurface}\label{sec:trace}
+
+We first treat dimension two. For a primitive $\beta\in H^1(X;\Z)$ choose a connected oriented hypersurface $Y$ dual to $\beta$ and cut $X$ open to obtain $W\colon Y\to Y$. To obtain $Y$, start with a regular fiber of a map to the circle representing $\beta$. Whenever two different components have their positive sides in the same complementary region, join them by an oriented tube in that region, and likewise for negative sides. When this stops, the directed graph of regions and components has at most one incoming and one outgoing edge at each vertex. It must contain a cycle since $\beta\ne0$, so it is a directed cycle. Its length divides every intersection with the fiber, hence is one by primitivity. In particular $W$ is connected. Let $h\in H^2(X;\Z)$ and put
+\[
+ \gamma=\pd_Y(h|_Y),\qquad i\colon Y\longrightarrow X.
+\]
+We will show that for any real determinant class $a$ of dimension two,
+\begin{equation}\label{twoloops}
+ \sum_{\bar K_{\s}=a}\SW_{X,\s}(i_*\gamma\cdot\delta)=0
+ \qquad(\delta\in H_1(X;\Z)).
+\end{equation}
+This will suffice after surgery on the other loops. It is essential to let $\delta$ cross $Y$. The loops which can be moved off $Y$ span a subspace of codimension one. For example when $b_1=2$, two insertions in that subspace always have zero product.
+
+\subsection{An identity for traces}
+
+We use the field $\mathbb K=\Q((t))$ with derivation $\dot f=t\,df/dt$. Write $\Str$ for the supertrace of an endomorphism of a finite-dimensional $\Z/2$-graded vector space. In the following lemma $P$ is even and will represent the point operator.
+
+\begin{lemma}\label[lemma]{linear}
+Let $(C,\del)$ be a finite-dimensional complex over $\mathbb K$ with odd differential. Let $P,F$ be even chain maps and $H$ an odd map with
+\begin{equation}\label{homotopy}
+ \del H+H\del=PF-FP.
+\end{equation}
+If $\Str(FP^k)=0$ for every $k\ge1$, then
+\begin{equation}\label{deridentity}
+ \Str(F\dot P+H\dot\del)=0.
+\end{equation}
+The derivatives are taken entry by entry in any homogeneous basis.
+\end{lemma}
+
+\begin{proof}
+The expression on the left of \eqref{deridentity} is invariant under change of basis. Indeed the extra terms from differentiating a conjugation have the form
+\[
+ \Str(F[B,P]+H[B,\del])
+ =\Str\big((PF-FP-\del H-H\del)B\big)
+\]
+for an even matrix $B$. Choose a splitting into homology and elementary contractible complexes with constant differential matrix. Then $\dot\del=0$, and $\dot P$ is a chain map inducing the derivative of the homology matrix of $P$. The supertrace of any even chain map equals its supertrace on homology, by cancellation between boundaries and their lifts.
+
+On homology $F$ commutes with $P$, so $\Str(F\dot P)$ there is still basis independent by the same calculation. Extend the field to a splitting field of the characteristic polynomial of $P$, with the unique extension of the derivation in characteristic zero. In a homogeneous Jordan basis each block is $\lambda\id+N$ with $N$ constant. Its derivative is $\dot\lambda\id$. Write $f_\lambda$ for the supertrace of $F$ on the generalized $\lambda$-eigenspace. The product of $F$ with any positive power of the nilpotent part has zero trace in each parity, since the operators commute. Thus
+\[
+ \sum_{\lambda\ne0}\lambda^k f_\lambda=0\qquad (k\ge1).
+\]
+Inverting the Vandermonde matrix gives $f_\lambda=0$ for all nonzero $\lambda$. As $\dot 0=0$, the desired trace $\sum_\lambda\dot\lambda f_\lambda$ is zero.
+\end{proof}
+
+\subsection{Weights and moduli spaces}
+
+We now construct the four matrices of \Cref{linear}. The unmarked self-gluing formula with local coefficients is given in~\cite[Proposition~2.1]{LME}. We need its version with a mark on a loop passing through the gluing region. We work with irreducible critical points throughout and give the details of the cut and the orientations.
+
+Fix a structure on $W$ obtained by cutting a structure $\s_0$ on $X$ of dimension two. Use its identifications at the ends. Suppose $h|_Y$ is nonzero over $\R$, as otherwise $i_*\gamma$ is torsion. In the notation of Fr{\o}yshov~\cite[(1)--(2)]{FrI}, choose the closed perturbing two-form $\eta$ on $Y$ so that
+\[
+ \pi c_1(\s_0|_Y)-[\eta]=h|_Y .
+\]
+A gauge transformation $g$ changes the Chern--Simons--Dirac functional $\vartheta$ by $2\pi\int_Y h\,[g]$. There are no reducible critical points. By an exact change of $\eta$ the critical points are nondegenerate~\cite[Proposition~8.1]{FrI}, and there are finitely many modulo gauge. The class of $\eta$ extends over $X$ and the form can be extended as a closed form that is product on a collar. Both $h$ and this extension will be used on the manifolds with cylindrical ends.
+
+Choose a lift of every critical point modulo the identity component of the gauge group. On either a cylinder or the completed $W$, write the incoming and outgoing limits of a solution relative to these lifts as $g_-$ and $g_+$ acting on the chosen representatives. Give the solution weight $t^\rho$, where
+\begin{equation}\label{weight}
+ \rho=\int_Y h\,([g_-]-[g_+]).
+\end{equation}
+This is well defined since a gauge transformation on the cobordism has equal pairings at the two ends by Stokes' theorem. Weights multiply under concatenation. On closing a chain the lift differences add to the clutching class, modulo differences of restrictions from $W$. In the Mayer--Vietoris sequence its connecting image is the line class by which the extension differs from $\s_0$, up to the common sign of the connecting map. In particular, with this sign convention fixed,
+\begin{equation}\label{closedweight}
+ \rho=\pm\frac12 (K_{\s}-K_{\s_0})h .
+\end{equation}
+The sign here is uniform. No factor depends on a choice of trivialization at an intermediate end.
+
+We recall the analytical details needed for the weighted counts. On the ends and cylinders we use temporal gauge, with the downward gradient equation near the critical points. Off those neighborhoods a small translation-invariant perturbation of the curvature equation gives regular trajectories. On $W$ this perturbation is cut off towards the compact part and a further two-form perturbation is made in its interior. We use moduli spaces modulo the full gauge group with specified limiting orbits, keeping all relative classes in the counts. On cylinders we distinguish parametrized trajectories and their quotients by translation.
+
+\begin{lemma}\label[lemma]{analytic}
+The perturbations can be chosen so that the cylinder and cobordism spaces are regular, with the usual Fredholm indices. For fixed end orbits the exponents in \eqref{weight} are bounded below. With an upper bound on the exponent there is compactness up to breaking. At regular broken solutions the usual gluing charts apply, including self-gluing along $Y$. In particular a zero-dimensional transverse incidence problem supported on compact subsets of the pieces at a regular broken solution has the same local count after sufficiently long gluing, with the determinant line identification.
+\end{lemma}
+
+\begin{proof}
+We detail the choice of perturbations since the transverse cylinder construction in~\cite[Propositions~8.3--8.4]{FrI} is stated for rational homology spheres. In our situation the nonzero period class excludes all reducible critical points. We can use perturbations depending on the configuration at a single time, with the following bounds. Write $z=(B,\phi)$ on a slice, and let $p(z)$ be a gauge-invariant smooth one-form perturbation of the connection component of the gradient. Via the product identification this is a perturbation by a self-dual form. We arrange that
+\begin{equation}\label{cutoff}
+ p=0\ \text{near the critical orbits},\qquad
+ \|p(z)\|_2\le\tfrac12\|\nabla\vartheta(z)\|_2 .
+\end{equation}
+In particular on the product part, even with a cutoff between zero and one,
+\begin{equation}\label{decrease}
+ -\frac{d}{dt_0}\vartheta(z(t_0))\ge\tfrac12\|\nabla\vartheta(z(t_0))\|_2^2 ,
+\end{equation}
+where $t_0$ is the cylinder coordinate.
+
+Here are details of the space of perturbations. Use a reference connection and project its difference from $B$ to Coulomb gauge by solving the scalar Laplace equation with mean zero. In a coordinate ball of the harmonic torus choose a lift of the harmonic component. The remaining ambiguity is constant phase. Smooth finite collections of coordinates are obtained by pairing the coexact component with smooth forms and the transformed spinor with smooth spinors, taking phase-invariant functions of the latter coordinates. These coordinates separate orbits. They are continuous in the $L^2$ topology. Indeed the gauge potential for the exact component depends continuously on $B$ from $L^2$ to $L^2_1$, and multiplication of a fixed $L^2$ spinor by the corresponding phases is continuous in $L^2$. We use charts with cutoffs in the harmonic component, bounded smooth functions of finitely many coordinates with bounded derivatives, and smooth one-forms on $Y$ as values. The spinor coordinates can be restricted to bounded sets by cutoffs. On spinors bounded in $L^\infty$ the first derivatives of these perturbations are bounded from $L^2$ to every spatial $C^k$ for the output. This follows by differentiating the scalar gauge potential and the phase in each pairing. All derivatives on bounded $W^{1,p_*}$ sets, $p_*>4$, have the corresponding Sobolev bounds, by the elliptic estimate for the scalar potential and multiplication. On a finite band they define smooth maps from $W^{1,p_*}$ to $L^{p_*}$. Their differentials there are compact by the compact embedding into $C^0$. The forms themselves have uniform spatial $C^k$ bounds.
+
+Choose disjoint small invariant neighborhoods of the critical orbits distinguished by finitely many such coordinates, and keep a smaller closed neighborhood of each free of perturbations. One may use the same finite coordinate map for the entire critical set. We take it to separate the critical points and to include the harmonic torus coordinate in a contractible chart around each. Consequently each such neighborhood lifts to disjoint neighborhoods of the critical lifts, each containing only one of them. Outside the smaller neighborhoods the gradient norm has a positive lower bound. Indeed for a sequence on which it tends to zero, the three-dimensional Weitzenb\"ock identity and the curvature component of the gradient give bounds for $\|\phi\|_4$ and $\|\nabla_B\phi\|_2$. In the identity the curvature error is bounded by its $L^2$ norm times a constant times $\|\phi\|_4^2$ and is absorbed by the positive quartic term. The curvature is then bounded in $L^2$. Coulomb gauge with harmonic part in a bounded domain gives an $L^2_1$ bound on the connection difference and on the spinor. Rellich compactness in $L^4$ and the two equations give a critical limit. This proves the lower bound and hence \eqref{cutoff} for small perturbations supported off the chosen neighborhoods.
+
+We take the individual perturbations supported where some spinor test coordinate has modulus bounded away from zero. Thus the extra term vanishes at every zero spinor. On an irreducible slice outside the excluded neighborhoods we can still localize arbitrarily on compact subsets of the orbit space. Indeed one test spinor has nonzero pairing there, and finite coordinate neighborhoods separate a point from a disjoint compact set by a finite subcover. We use countable dense sets of test sections and ordinary bump functions in Euclidean balls for this purpose. Rescale the collection by positive constants and take summable coefficients so that the bounds above hold uniformly on the parameter unit ball. For this one bounds the first $j$ derivatives on the first $j$ bounded sets and the first $j$ spatial norms of the $j$th term by $2^{-j}$. We include the corresponding bounds for the adjoints and for derivatives on compact time bands. This gives a separable Banach parameter space containing every finite linear combination.
+
+More explicitly, at a smooth configuration the spatial differential of an individual perturbation is a sum of test forms times pairings with smooth fields. In the terms from the change to Coulomb gauge the adjoint of the scalar potential operator acts on a smooth spinor pairing. This operator, of order $-1$, preserves smoothness. The differential and its adjoint thus have smooth spatial kernels depending smoothly on time, with the same property for the convergent sums by the rescaling. In particular an adjoint solution, initially in the dual $L^{p_*'}$ space, is smooth in the interior by elliptic regularity. The slice operators are bounded in every local Sobolev norm on a product band, since time differentiation acts on the kernel and on its argument by the product rule.
+
+We give the transversality argument. A nonconstant trajectory leaves the closed critical neighborhoods by \eqref{decrease} and the choice of the neighborhoods of the lifts. Its spinor is nonzero on every slice, since the Dirac equation has uniqueness from a slice and the limiting spinors are nonzero. Its projection to the orbit space never repeats a value. Indeed, a repetition would make the trajectory periodic up to gauge by uniqueness in temporal gauge, contrary to strict decrease and convergence to the ends. The uniqueness used here also applies to the adjoint of the linearized equation in the elliptic gauge. On compact time intervals these equations for a difference or an adjoint solution have the form
+\[
+ f'+Af=g,\qquad \|g\|_2\le C\|f\|_2
+\]
+with $A$ fixed self-adjoint. For the difference use $*d$ and the reference Dirac operator, and for the gauge-fixed operator include the scalar and the $d,d^*$ entries. The remaining local terms are bounded multiplications, and the derivatives of the slice perturbation and their adjoints are bounded on $L^2$. On an interval with $f\ne0$, differentiation of $\langle Af,f\rangle/\|f\|^2$ gives an upper bound $C^2/2$ for its derivative by completing the square. Thus $(\log\|f\|)'$ is bounded below towards the right endpoint. Reversing time proves the other direction. This proves uniqueness also when the initial comparison is made after a time-independent gauge transformation.
+
+A cokernel element for the universal equation is orthogonal to all parameter variations. On an open subinterval where the trajectory is outside the excluded neighborhoods, localization in the orbit coordinates implies that its curvature component is zero. In detail, a small subarc can be separated from the rest outside any slightly larger subarc since the trajectory extends continuously to its two ends and is injective in the interior. Nonnegative coordinate cutoffs and arbitrary spatial test forms then detect any nonzero curvature component on the subarc. Testing on infinitesimal gauge transformations shows that the scalar component is in the kernel of the scalar gauge Laplacian with the nonnegative spinor potential. Here one can use unweighted spaces since the end Hessians are invertible. The dual solution is in $L^2$ by the uniform local elliptic estimate on the ends and $1<p_*'<2$. Integration with cutoffs gives zero scalar component, as the spinor is nonzero. The connection variation now forces the spinor component to vanish wherever the solution spinor is nonzero, since Clifford multiplication by real cotangent vectors on a nonzero spinor spans the target over $\R$. The solution spinor satisfies the unmodified Dirac equation and is nonzero on a dense set by unique continuation. The adjoint uniqueness just proved gives vanishing everywhere. On $W$ the identical argument starts with variations of the two-form on an interior open set, uses elliptic unique continuation in the unperturbed interior, and then the time uniqueness on the cylindrical parts. Constant trajectories are regular by nondegeneracy. The perturbation derivatives are compact perturbations of the Fredholm operators since they vanish far out on each end. Sard--Smale gives the claimed regularity simultaneously for the countably many end lifts and relative classes.
+
+For compactness we use the energy proof of~\cite[Theorems~1.3 and 1.4]{FrI}. The extension conditions (A) and (B1) there hold by construction. More explicitly, on the compact part with outward boundaries the sum of the boundary values of $\vartheta$, with the incoming end counted negatively, is bounded above by a constant minus half the sum of the curvature and spinor derivative energies, with the fixed closed background form included in the curvature. This is~\cite[Lemma~4.6]{FrI}. It uses only the uniform bound on the extra curvature term. On the ends one adds \eqref{decrease}. The limiting outgoing value minus the incoming one equals a constant depending on the two chosen lifts minus $2\pi\rho$. This gives a bound from below on $\rho$ and bounds the compact-part energy and the integral of the squared gradient from above by $C+4\pi\rho$ after increasing $C$. On a long closed neck the same calculation uses the difference across the cut determined by the clutching map. The spinor is uniformly bounded by the four-dimensional Weitzenb\"ock inequality. The equations and the gradient bound give local $L^2$ curvature bounds on the cylinder.
+
+For clarity, the local regularity argument with the slice perturbations is as follows. In four-dimensional abelian Coulomb gauges one first gets $W^{1,2}$ bounds. The bounded self-dual curvature and the local $d^*\oplus d^+$ estimate then give interior $W^{1,p_*}$ bounds on the connection, and the Dirac equation gives them on the spinor. For the next derivative, differentiation in time of a slice coordinate uses the bounded first derivative above applied to the time derivative of the field. Spatial derivatives of the output act on the fixed test forms. This gives a $W^{1,p_*}$ bound on the perturbation on smaller bands. Higher bounds follow inductively by the product rule, using the bounded scalar Coulomb projection on the slices and Sobolev multiplication. The gauges on smaller product bands may be chosen on the whole cross-section, by the abelian Hodge estimate with bounded harmonic part. Thus one has smooth compactness on compact subbands modulo gauge. On the parts approaching a critical point the equation is the ordinary unperturbed gradient equation for $\vartheta$. Exponential decay there is the nondegenerate end estimate of~\cite[\S6]{FrI}. On the complement, \eqref{decrease}, the lower bound on the gradient and local compactness give the usual breaking description. In particular a nonconstant cylinder component consumes a positive amount of energy uniformly, since the critical values modulo periods form a finite set and the period group is discrete. The proof of chain convergence in~\cite[\S7]{FrI} now applies. It gives compactness with the end lifts taken modulo the gauge group on the pieces, which is the quotient used in \eqref{weight}.
+
+We use the regular gluing theorem~\cite[Theorems~2.1 and 4.1]{FrII}. The translated tails and the parts on which cutoffs join them are inside the neighborhoods where the extra term and its derivatives vanish. Elsewhere its derivative acts separately at each time and commutes with scalar cutoffs in time. Thus the spliced inverses have the same error estimates as for local operators. On $W^{1,p_*}$ balls the difference of two derivatives as operators to $L^{p_*}$ is bounded by a constant times the $W^{1,p_*}$ distance. On a long product this follows by the uniform slice estimate on unit bands and summation of the $p_*$th powers with bounded overlap. It holds with the gluing weights as well since the derivative on a slice commutes with the weight. These are the estimates used for the implicit function theorem and inverse gluing on the regular compact subsets in~\cite[\S2]{FrII}. In particular the error of cutoff splicing on the tails is exponentially small, and the right inverses on the complements of the glued kernels are uniformly bounded, by splicing the inverses on the pieces and absorbing the cutoff commutators. All limits in this argument are irreducible, so there is no stabilizer angle.
+
+Restriction to compact subsets followed by projection to the kernels gives the local coordinates. On fixed subbands the corrected splices converge with their first parameter derivatives to the original solutions and their kernel vectors, by the differentiated equation and these same inverse bounds. Thus the finite-dimensional implicit function theorem applies to transverse incidences. For breaking at a cylindrical end, fix translation on the escaping trajectory by a local level of $\vartheta$ at a noncritical slice, averaging over a small interval as in~\cite[\S3.2]{FrII}. Its derivative in translation is strictly negative by \eqref{decrease}. The distance of this slice from the compact part is a parameter on the end of the glued space. Indeed, prescribing a large distance amounts to gluing to the parametrized cylinder at fixed length with this one further transverse constraint. Each gluing neighborhood contains a unique such translate, by strict decrease on the chosen lift. The inverse charts and compactness exhaust the end in these coordinates. Equivalently one may truncate at a large distance and take its increasing direction as the outward normal. This construction uses the parametrized cylinder orientation, with the translation vector retained before taking the boundary.
+\end{proof}
+
+\subsection{The chain maps and a moving point}
+
+Use the vector space $C$ over $\mathbb K$ with basis the critical orbits. It has the relative parity given by the cylinder index, independent of lifts because the spectral flow around a gauge loop is even. Choose one overall parity. The index for $W$ from $a_0$ to $a_1$ has the same parity as the index for a cylinder with these ends. Indeed, closing up with a return cylinder gives an extension whose dimension is even, by additivity of the index and $d_{\s_0}=2$. Twisting the extension by a connecting class $b$ changes this dimension by $K_{\s_0}b+b^2$, an even integer.
+
+Here are the orientation conventions for the matrices. We use the determinant lines of the real gauge-fixed operators. For an incoming orbit $a_0$ and outgoing orbit $a_1$ the two end factors are ordered as $o_{a_0}\otimes o_{a_1}^*$, graded by index parity. Joining two pieces contracts consecutive dual factors, in the order from incoming to outgoing. Closing at $a_0$ gives $(-1)^{|a_0|}$, the sign of the graded trace. The same overall choice of orientation on $W$ is used in every dimension.
+
+One way to obtain these conventions is to fix a reference invertible end operator with the form part real and the Dirac part complex linear. One can shift the finite-dimensional zero eigenspaces in each block. An interpolation from the reference to the Hessian at a critical point gives its end line, with parity the real index of the interpolation. Reversing the interpolation gives the dual line. Excision of the two interpolations on a matched end gives the contraction above, with constant cylinders acting by the identity. The determinant gluing isomorphism is the one in~\cite[\S4.4]{FrII}, equivalently obtained by adding finite-dimensional source spaces and gluing the resulting kernels. The order of the kernel and source factors gives the graded permutation rule. This construction is consistent on gauge translates. In the decoupled reference operator the real form block is unchanged by gauge and the Dirac comparison is complex linear. A change of lift thus makes an even index change and preserves the orientation. On closing, the form block has the ordinary homology orientation and the Dirac block its complex orientation. This follows also by turning off the zero-order spinor terms after excision of the interpolations. Consequently the comparison to the closed orientation has a single overall sign independent of the clutching class. This independence matters when several extensions have the same weight.
+
+Let $\del$ count the index-one trajectories modulo translation with their weights. The positive translation vector for this convention is the derivative of $z(t_0+\tau)$ with respect to $\tau$. Let $F$ count the zero-dimensional moduli spaces on $W$. All matrix entries are Laurent series by \Cref{analytic}. The ends of the index-two trajectory spaces modulo translation give $\del^2=0$. The ends of the one-dimensional spaces on $W$ give $F\del-\del F=0$, since escape down the incoming end has $\tau\to+\infty$ and down the outgoing end has $\tau\to-\infty$.
+
+Fix $o\in Y$ and the complex line on the irreducible configuration quotient associated to evaluation of gauge at $o$. Its first Chern class represents the point insertion, up to the common choice of sign of $U$. Choose a smooth section, nonzero near the critical orbits. The matrix $P$ counts parametrized index-two trajectories with this section zero on the time-zero slice. In an index-three space with the same incidence, a broken limit must carry the zero on the index-two part. The two orders of breaking give $P\del=\del P$.
+
+Choose an oriented arc through $W$ running from $o$ at the incoming end to $o$ at the outgoing end, continued to infinity as the straight line at $o$ on each end. After closing, it gives a loop $\delta$. Use a section of the evaluation line along the arc, equal on the two tails to the section just chosen on $Y$ evaluated at the slice. The entry of $H$ is the signed, weighted count of zeros of this section on
+\[
+ \R_{\mathrm{arc}}\times\cM_W^1(a_0,a_1)
+\]
+with the arc coordinate first. Here superscripts give the real index. The line is the restriction of the universal gauge line to the arc. On the compact part a section can be chosen on configurations on a fixed compact neighborhood of the arc segment, interpolating on collars to the prescribed sections. Nonzero solutions are irreducible on open subsets by unique continuation. Their spinors also cannot vanish identically on a cross-section, by the Dirac equation and uniqueness from a slice. Thus the line and the section on each slice are defined.
+
+We describe the transversality and supports used for these counts. The section on $Y$ can be chosen nonvanishing on all parametrized trajectories of index one, and transverse on those of indices two and three. Indeed one can vary a section arbitrarily in a local trivialization at any noncritical slice, and the avoided sets have dimension at most one. For the arc on $W$ choose the section to miss the zero-index spaces times the arc and to be transverse on the other spaces in use. On the product tails one uses the same generic choice on $Y$, with the time in the tail now variable. These choices follow by transversality over countable exhaustions, also for finitely many separate marked slices. They may be fixed on smaller critical neighborhoods. For the matrix $H$ a zero cannot escape in a breaking. Such a zero would have to occur on an index-one trajectory, on a zero-index solution times the arc, or at a critical point. All three have been excluded. Throughout these arguments one can work with any fixed upper bound on the weight exponent, by \Cref{analytic}.
+
+On $\R_{\mathrm{arc}}\times\cM_W^2$ the zero set is one-dimensional. The boundary terms with an index-one trajectory are $-H\del$ and $-\del H$. The first minus sign moves the incoming translation ahead of the arc parameter. At the outgoing end the outward translation is negative and passes two parameters. The other possibility is a zero on an escaping index-two trajectory with a zero-index solution on $W$. It gives $-FP$ at the incoming end and $PF$ at the outgoing end. In fact if $v$ denotes the arc parameter, the time of the point on the trajectory is $v+\tau$. In the order $dv,d\tau$, followed by the reduced trajectory orientation, taking the boundary at $\tau\to+\infty$ leaves $-d(v+\tau)$, and the other end has the opposite sign. These four possibilities exhaust the boundary since a pair of index-one trajectories cannot carry the zero. This proves \eqref{homotopy}.
+
+\subsection{Closing the cobordism}
+
+For $k\ge1$, place $k$ point constraints on the closing neck, with the distances between successive slices and from the ends tending to infinity. An index-$2k$ solution meeting all the constraints limits to a chain with index at least two at each marked slice. Thus the $W$ part has index zero and each marked piece has index two. Conversely all such configurations glue with their counts. There are no further unmarked nonconstant trajectories. We obtain, up to a common orientation and point convention sign,
+\begin{equation}\label{traceU}
+ \Str(FP^k)=\pm\sum_{\substack{\s|_W\simeq\s_0|_W\\d_{\s}=2k}}
+       t^{\rho(\s)}\SW_{X,\s}(U^k)=0
+\end{equation}
+by \eqref{point}. More precisely, fix an exponent and count broken configurations of that weight. Each matched pair of end representatives determines a unique gauge transformation, because the limiting spinor is nonzero. Changing representatives on a piece changes these transformations by restrictions of a gauge transformation on that piece. Thus each broken configuration specifies one extension on $X$, with weight \eqref{closedweight}. There is no symmetry factor, since the marked slices are ordered. There are finitely many incident broken configurations at this exponent by compactness and transversality. For each of their extensions we can take the neck sufficiently long and count all glued points with the indicated orientations. Conversely a fixed extension with nonzero invariant must occur in this list by compactness on a sequence of longer necks. In particular the argument requires no common choice of neck length for infinitely many extensions.
+
+To identify the closed counts with the usual invariant, fix the extension and the neck length. We can take a countable sequence of lengths tending to infinity and arrange for the ordinary form to miss the wall for all of them by interior variation. The extra perturbations vanish when the spinor is identically zero. Scaling them to zero, with a generic path of ordinary forms, therefore avoids reducibles since $b^+>1$. Interior curvature variations give regularity by the cokernel argument in \Cref{analytic}, with the same time uniqueness on the neck. Compactness for the continuation follows from the spinor and curvature bounds and the abelian Coulomb estimate on the fixed closed manifold. A transverse finite cut persists under sufficiently small regular perturbation on the rest of the moduli space. The evaluation lines on the marked slices are the restrictions of the closed universal gauge line, since restriction intertwines the evaluation representations.
+
+Choose a closed form $\widehat h$ representing $h|_Y$. For the loop class $\gamma$ use the circle-valued function on the slice configuration quotient given, relative to a reference connection $B_0$, by
+\[
+ [B,\phi]\longmapsto \frac{1}{2\pi i}\int_Y (B-B_0)\wedge\widehat h\pmod{\Z}.
+\]
+Its lift changes by $-\int_Y h\,[g]$ under $g$. Here the difference of the two $\Spinc$ connections in their scalar part is half the difference of their determinant connections. Up to sign its degree-one class is the slant of the universal line class by $\gamma$, as one sees on a path closing by gauge. Modify the function by a real function to give its lift value zero near every chosen critical lift. Use the inverse image of a regular value different from zero in $\R/\Z$. On each parametrized trajectory the signed number of passages through this value is $\rho$. We choose the value regular on all the index-one trajectories and on the translates of each index-two trajectory selected by the point constraint. This is possible since these are countably many paths.
+
+Place the $\gamma$ constraint at the middle of a long neck. To represent the $\delta$ insertion use the evaluation line along the closed loop and let the position of its zero vary, using the arc section on $W$ and the slice section throughout the neck. The gauge equivariance of the slice section makes the two restrictions match under every clutching transformation. The resulting incidence represents the slant by $\delta$ by fiber integration. With the $\gamma$ insertion first, the resulting number in dimension two is, up to one overall sign,
+\begin{equation}\label{cross}
+ \sum_{\substack{\s|_W\simeq\s_0|_W\\d_{\s}=2}}
+    t^{\rho(\s)}\SW_{X,\s}(i_*\gamma\cdot\delta)
+    =\pm\Str(H\dot\del+F\dot P).
+\end{equation}
+Indeed the middle lies on a nonconstant trajectory. For an index-one middle trajectory the point must be on the arc of an index-one solution on $W$, giving the first term. For an index-two middle trajectory it must lie on that very trajectory, since the arc over a zero-index solution on $W$ was avoided. In the latter case use translation $\tau$ and a local coordinate on the reduced trajectory. With $v$ the variable point position, the section sees time $v+\tau$. Changing $v$ to $v+\tau$ preserves the orientation and separates the point condition from the translation tested by the $\gamma$ constraint. Each signed point incidence therefore occurs with multiplicity $\rho$, giving the second term. In both cases we start the trace at the incoming end of the middle cylinder. In the product orientation the $\gamma$ class evaluates on the positive translation first, leaving the arc incidence on the remaining factor with precisely the convention used for $H$ and $P$. In particular the two signs inside the trace agree.
+
+For these constrained gluing arguments, positions escaping every compact subset of a piece either see a critical orbit or give a further trajectory after translation. The incidence exclusions and index sums above rule out all extra pieces. The gluing charts of \Cref{analytic} can be used with a finite central part of each nonconstant trajectory containing the incidences, with the complementary neck lengths tending to infinity. In the compactification by breaking on an end of $W$, the analogous parameter is the distance of the translated trajectory from the compact part. The evaluation at $v+\tau$ is on a fixed compact band in the corresponding translated coordinates. This gives the signed boundary counts used in \eqref{homotopy} as well.
+
+By \Cref{linear} and \eqref{traceU} the right side of \eqref{cross} vanishes. We sum over restrictions to $W$, using \eqref{closedweight} within each restriction. For $h$ separating the finitely many distinct real determinant classes of nonzero invariant in dimension two, this gives \eqref{twoloops} for each $a$. If the restriction of $h$ to $Y$ is always zero, \eqref{twoloops} already holds. Otherwise the integral $h$ with nonzero restriction and with the separation property span $H^2(X;\R)$, and the result holds for every $h$ by linearity. Here the crossing orientation gives $\pair{\beta}{\delta}=1$ after the choice of coorientation of $Y$. All such integral $\delta$ may be used. Indeed the kernel of the intersection with $Y$ is the image of $H_1(W;\Z)$, by excision, so one may change the arc by any of those cycles. These $\delta$ span the first homology over $\R$. This proves \eqref{twoloops}.
+
+\begin{proof}[Proof of \Cref{cup}]
+For $d=2$ the functional on $V_X$ defined by $i_*\gamma$ takes $v$ to $\int_X\beta h v$, with the sign fixed by the orientation of $Y$. Thus \eqref{twoloops}, applied to a basis of primitive $\beta$, implies $\iota_{\omega_h}m_a=0$.
+
+For $d>2$ we may test the contraction on any $d-2$ different elements of an integral basis of the free first homology. Represent these by disjoint embedded loops and do surgery on them, replacing $S^1\times D^3$ by $D^2\times S^2$. At each step the loop is primitive in the remaining free quotient. By the surgery formula~\cite[(2.6)--(2.7)]{HLW}, $b^+$ stays fixed, $b_1$ drops by one and the Seiberg--Witten pairing with that loop equals the pairing on the surgered manifold, up to the homology orientation sign. Structures correspond by restriction to the complement. Indeed the dual sphere is null-homologous, and on the original side the loop has a dual integral one-class. The two Mayer--Vietoris sequences identify the second cohomology groups, including torsion, and the intersection forms, and the dimension drops by one.
+
+The first cohomology of the resulting manifold is the annihilator of the chosen loops in $V_X$. The pairings $\int_X h v v'$ on that subspace are preserved since the one-classes there and the two-class can be represented by forms vanishing near the surgery loops, and extended by zero. Hence the two-vector on the surgered manifold is the contraction of $m_a$ by the chosen loops, up to a common sign. Applying the dimension-two assertion proves the desired identity for every test.
+\end{proof}
+
+\section{The link pairings with first cohomology}\label{sec:link}
+
+We work for now on a blowup at one or more points, still denoted by $X$, with $q\in\Z$. Take $w$ lifting $w_2(X)$, so it pairs oddly with the exceptional spheres. In deriving the vanishing identities we use only surface insertions. For a series in $h$, brackets $[\delta]$ denote the homogeneous part of degree $\delta$ in $h$. Choose integers $\alpha,\delta$ with $\delta\ge0$, and take $\Lambda\in 2H^2(X;\Z)$ with $v=\Lambda^2\in8\Z$. Set
+\begin{equation}\label{numbers}
+ d=c-4\alpha,\quad p=-d-3q,\quad
+ \xi=q+v/4-\alpha,\quad n=\xi+2\alpha,\quad
+ \Delta=\delta-d.
+\end{equation}
+We impose
+\begin{equation}\label{range}
+ \Delta\ge0,\qquad n\ge\Delta+1 .
+\end{equation}
+Here $\xi$ is the level at $K^2=s$, $K\Lambda=0$. The second inequality is equivalent to $\xi\ge\delta-c+2\alpha+1$. We use the notation $D_X^w$ for Donaldson invariants on the standard manifolds used below.
+
+\begin{proposition}\label[proposition]{master}
+There are universal power series $G,F,E,H,B,L,N$ in $z$ over $\Q$. Their constant terms are zero except for $B(0)=1/2$ and $L(0)=-1/2$. Write
+\begin{equation}\label{weightfun}
+ \mathcal A_K(z,h)=
+ \exp\left(qG+cF+(2q+v/2)E+\tfrac12 K\Lambda H
+                 +BKh+L\Lambda h+NQ(h)\right).
+\end{equation}
+If $\Delta>0$, then
+\begin{equation}\label{basicid}
+ [z^\xi][\delta]\sum_{\s}\eps(w,K_{\s})\SW_X(\s)\,
+      z^{K_{\s}\Lambda/2}\mathcal A_{K_{\s}}(z,h)=0 .
+\end{equation}
+If $\Delta=0$ and $b_1=0$, the same left hand side is $-2^{n-1}D_X^w(h^\delta)/\delta!$.
+\end{proposition}
+
+\subsection{The fixed families}
+
+We give the proof, including the changes to the local calculation of~\cite[\S\S4--9]{Gu} when $b_1$ is positive. The Pontryagin number of the adjoint bundle is $p$. It satisfies $p\equiv w^2\bmod4$, since $w^2\equiv\sigma\bmod8$ and $s=8q+\sigma$. Use a rank-two bundle of determinant $w$ and a spinor bundle of determinant $\Lambda-w$ to form the $\mathrm{Spin}^u$ bundle. Then $d$ is half the instanton dimension and $n=(p+v-\sigma)/4$ is the complex Dirac index. Use the equations, effective circle and determinant orientations of~\cite[(13)--(15), (22)]{Gu}. The effective parameter is the square of the spinor scalar. Denote the equivariant parameter of degree two by $u$, and the corresponding class on the free circle quotient by $\nu$.
+
+We recall the features of the compactification used here. With generic parameters, the free space before circle division has dimension $2d+2n$. Losing $k$ units of charge decreases this by $6k$, and the cycle contributes at most $4k$. Regularity and compactness are those of~\cite[Theorems~1.1 and 1.3]{Feehan}, which allow arbitrary first Betti number. One includes all ideal solutions as in~\cite[\S4.1]{Gu}. There is no flat adjoint connection, by restriction to an exceptional sphere. The same odd pairing excludes zero self-dual projection for every lift of the second Stiefel--Whitney class at a generic metric. Thus the instanton fixed set and the split fixed sets are disjoint. The latter are
+\begin{equation}\label{fixed}
+ M_{\s}\times\Sym^\ell X,\qquad
+ \ell=\frac{(K_{\s}-\Lambda)^2-p}{4}\ge0,
+\end{equation}
+where $M_{\s}$ is the smooth compact abelian moduli space, of dimension $d_{\s}$. Each splitting is ordered by the summand containing the nonzero spinor. The argument of~\cite[\S4.1]{Gu} uses classification of the two line summands and works for individual structures, including in the presence of two-torsion. At a nonzero abelian spinor the variations of the self-dual automorphism and the Dirac zero-order perturbation in the monopole equations span the respective targets wherever the spinor does not vanish. This gives regularity by unique continuation. Only finitely many families occur, since the curvature bound controls $K_{\s}^+$ and $d_{\s}\ge0$ then bounds $K_{\s}^-$. Here $d_{\s}$ is even since $d_{\s}/2$ is the abelian Dirac index minus $q$.
+
+Put $j=n-1-\Delta\ge0$. The link pairings of $\mu(h)^\delta\nu^j$ sum to zero by the free quotient trace of~\cite[\S3]{Gu}. Concretely, one multiplies the class by an interval class supported just outside each fixed set, oriented away from that set. The sum of the interval classes is the connecting class of the constant function on the fixed set. The trace of the resulting sum is zero. Here $\mu$ is the slant of the extended class $-p_1/4$ of the universal adjoint bundle with the ideal point terms as in~\cite[Lemma~4.1]{Gu}. That extension uses only the compactification topology and the relative characteristic numbers in balls. On the instanton fixed set the insertion $\mu(h)$ is ordinary, since the circle acts trivially on the adjoint bundle. The dimension there is at most $2d$, so this term is zero for $\Delta>0$, including when $d<0$. For $\Delta=0$, $b_1=0$, it is $2^{n-1}D_X^w(h^\delta)$ by~\cite[Lemma~4.2]{Gu}. This is the only instanton calculation needed.
+
+On $X\times M_{\s}$ let $\calL$ be the line for the abelian gauge action, using the weight-one action on the first spinor. With $K=K_{\s}$ write
+\[
+ c_1(\calL)=U_M+\Omega,\qquad
+ U_M\in H^2(M_{\s};\Q),\quad
+ \Omega\in H^1(X;\Q)\otimes H^1(M_{\s};\Q).
+\]
+The line is trivial on each $X$ fiber. Restriction at a base point and passage to harmonic parts of the connections give respectively the phase line and the pullback of the normalized Poincar\'e line. In particular $U_M$ is the point class up to sign and slanting $\Omega$ by a loop gives its degree-one insertion, with the common convention sign. This is also the description of the abelian pairings in~\cite[\S2]{HLW}. The equation on $M_{\s}$ has central curvature perturbation determined by $\Lambda$. It computes these same pairings because a path to ordinary abelian perturbations avoids reducibles by $b^+>1$. The universal classes extend along this cobordism. We will sum characteristic numbers with identical real $K$, so \Cref{cup} applies.
+
+On the split family the first and second spinor bundles are
+\[
+ W_{\s}\otimes\calL,\qquad W_{\s}\otimes L_0\otimes\calL^{-1},
+ \qquad c_1(L_0)=\Lambda-K.
+\]
+The off-diagonal line is $L_0\otimes\calL^{-2}$. It and the second spinor have effective weight one. Thus on the ordered cover with $\ell$ positions,
+\begin{equation}\label{rest}
+ \mu(h)=-\tfrac14\big((u+\Lambda-K-2U_M-2\Omega)^2/h\big)
+               +\sum_{i=1}^{\ell}\pd(h)_i .
+\end{equation}
+The slash is slant on the $X$ variable of the universal bundle. The moving index $\mathcal N_{\s}$ with weight suppressed is the sum of the complex indices of $d^*\oplus d^+$ on the off-diagonal line and of Dirac on the second spinor. Its rank is
+\begin{equation}\label{indrank}
+ -(\Lambda-K)^2-2q+\frac{(2\Lambda-K)^2-\sigma}{8}
+ =d+n-3\ell-d_{\s}/2 .
+\end{equation}
+In the families index formula its Chern character is obtained by integrating over $X$ the index densities of these two operators. Their line factors are $\exp(\Lambda-K-2U_M-2\Omega)$ and $\exp(\Lambda-K/2-U_M-\Omega)$, respectively, with the latter including the $\Spinc$ factor. All the other factors are characteristic classes of $TX$. In particular the only positive degrees on $M_{\s}$ arise from $U_M$ and powers of $\Omega$ under the integral. This is the families calculation underlying~\cite[Theorem~3.29]{FLI}.
+
+\subsection{The classes on the diagonals}
+
+For a complex bundle of weight one write $e_u(V)=\sum_i c_i(V)u^{\rank V-i}$, and take quotients for virtual bundles, expanded at infinity. The local pairing at \eqref{fixed} is
+\begin{equation}\label{local}
+ \frac{\eps(w,K)}{\ell!}\int_{M_{\s}\times X^\ell}
+ [u^{-1}]\ u^j\mu(h)^\delta\, e_u(\mathcal N_{\s})^{-1} I_\ell(u),
+ \qquad I_0=1 .
+\end{equation}
+For the series $I_\ell$ the partition formula is
+\begin{equation}\label{blocks}
+ I_\ell=\sum_{\pi}\prod_{S\in\pi}(\Delta_S)_! J_{|S|}(u),
+ \qquad J_k(u)=\sum_{b\ge0}J_{k,b}\,u^{-b-1}.
+\end{equation}
+The sum is over set partitions of the ordered marks. For a block $S$ the map $\Delta_S$ repeats one position in the slots of $S$ and leaves the moduli coordinate unchanged. Each $J_{k,b}$ has degree $2(b+3-3k)$. In the family here it is a polynomial in
+\begin{equation}\label{inputs}
+ e(TX),\quad p_1(TX),\quad K+2U_M+2\Omega,\quad
+ \Lambda-K-2U_M-2\Omega
+\end{equation}
+on $X\times M_{\s}$.
+
+We justify the family assertion explicitly. For trivial mixed line these are Proposition~5.2, Theorem~5.4 and (41) of~\cite{Gu}. The point requiring care is that one can no longer choose representatives of the abelian solutions differing only by constant phase. Work over local slices of $M_{\s}$. On a change of slice by $g\colon X\to S^1$ the identification on the two spinors is $\operatorname{diag}(g,g^{-1})$, with the corresponding transformation of the connections. Connection \emph{differences} transform linearly. The family of gauge-fixed differentials and their fixed and moving subspaces therefore form bundles of operators. The fixed kernel is $TM_{\s}$ and the moving family has precisely the index above. In the construction of~\cite[Lemma~5.1]{Gu}, sources supported away from the marks can be taken in these local trivializations and multiplied by cutoffs on the parameter space. Projection perpendicular to infinitesimal gauge transformations on an exterior is the Neumann inverse for the stabilizer-free reference pair. It commutes with these identifications. The left inverses of the restrictions of the enlarged kernels patch by partitions of unity, since on the kernels they all induce the identity.
+
+For clarity, let $\mathcal P$ be the bundle of moving sources and $\mathcal H$ the resulting bundle of moving kernels over $M_{\s}\times X^\ell$. Their difference $\mathcal H-\mathcal P$ is the pullback of $\mathcal N_{\s}$. In the enlarged problem the constraint on the moving kernel gives the factor $e_u(\mathcal H)$ and setting the sources to zero gives $e_u(\mathcal P)$. As in~\cite[Proposition~5.2]{Gu}, for $\ell>0$ the series of the enlarged problem starts at $u^{-\ell-\rank\mathcal H}$ or lower, so the first multiplication loses no terms when taking the negative powers. For $\ell=0$ the projective bundle formula gives $e_u(\mathcal H)^{-1}$ directly. This proves the Euler quotient in \eqref{local} for a nontrivial moving family. The fixed constraint has determinant $-\id$ on the tangent variables in the comparison with the original problem, of positive sign since $d_{\s}$ is even. For the orientation comparison we use~\cite[Lemma~2.6]{FLII}, whose splitting assertion allows arbitrary $b_1$. With lift $\Lambda-K$ the orientation is the abelian one followed by the complex moving orientation. The change to $w$ gives
+\[
+ (-1)^{(w-\Lambda+K)^2/4}=\eps(w,K).
+\]
+Indeed $(K^2-w^2)/4$, $\Lambda^2/4$ and $(w+K)\Lambda/2$ are even. The same homology orientation is used for every abelian structure. In particular a torsion twist changes neither the comparison sign nor the orientation convention for evaluation on the fixed moduli space. The ordered position graph has fiber degree $\ell!$.
+
+The boundary problems and deformation over the marks in~\cite[\S\S6--8]{Gu} use differences from the reference fields and copies of the same invertible operator. All copies over the same parameter use the same gauge transformation. In particular the real orthogonal changes in the space of copies commute with the transition functions. The cutoffs on $X$, the matching of tangential fields and the covariant scalar and normal conditions have this same covariance. For the deformation to a round ball one uses radial parallel transport of the reference connections from its center. In those frames a change of representative is the frame change at the center, since the two parallel transports are intertwined by $g$. After cancellation of the contributions away from the small diagonal and excision to the sphere as in~\cite[Lemmas~8.1--8.3 and proof of Theorem~5.4]{Gu}, the data on the diagonal are exactly the frame bundle of the first spinor and the relative line from the first summand to the second. Equivalently the phase action in that proof factors through these two bundles, acting by $g$ on the first spinor and by $g^{-2}$ on the relative line. In particular the structure group at the center can be taken to be $\Spinc(4)\times U(1)$, with the first factor acting on the first spinor frame and the second on the relative line. The resulting sphere problem is the same associated family as in~\cite[\S8]{Gu}. The remaining copy of the invertible problem on $X$ contributes its canonical determinant orientation. The characteristic class argument there uses pullback along submersions, which preserves these identifications. Rationally the generators on the classifying space are $e,p_1$ of the oriented four-plane, the determinant class of the $\Spinc$ frame and the first Chern class of the relative line, precisely \eqref{inputs}. This also shows that the polynomials at $U_M=\Omega=0$ are the same for every $b_1$. The product of the diagonal pushforwards for disjoint blocks uses transverse position diagonals. M\"obius inversion gives \eqref{blocks}.
+
+\subsection{Evaluation of the pairings}
+
+In \eqref{blocks} integrate each surviving position over its own copy of $X$. By \eqref{rest}, \eqref{inputs} and the families index calculation, the positive-degree classes left on $M_{\s}$ belong to the algebra generated by
+\[
+ U_M,\qquad \int_X b\,\Omega^2\quad(b\in H^2(X;\Q)),\qquad \int_X\Omega^4.
+\]
+Indeed all other spatial factors have even degree. The last class is in the algebra generated by the middle ones. Expanding the $H^2(X)$ component of $\Omega^2$ in a basis and pairing by the inverse intersection matrix gives
+\[
+ \int_X\Omega^4=\sum_{a,b}Q^{ab}
+       \left(\int_X \theta_a\Omega^2\right)\left(\int_X \theta_b\Omega^2\right)
+\]
+for a basis $\theta_a$ with inverse matrix $(Q^{ab})$. In dual bases for first cohomology and loops, the middle generator is the exterior insertion $-2\omega_b$ with the product convention on $X\times M_{\s}$. All scalar coefficients, the sign and the level are constant for fixed $\bar K$. Thus \eqref{point} kills every term containing $U_M$, and \Cref{cup} kills every remaining positive-degree pairing after summing over each real determinant. Only $d_{\s}=0$ contributes to the sum. In this case
+\[
+ K^2=s,\qquad \ell=\xi-K\Lambda/2,\qquad
+ \mu(h)=u(Kh-\Lambda h)/2+\sum_i\pd(h)_i.
+\]
+
+We now prove \Cref{master}. After integration in \eqref{local} the only possible power is $u^{-1}$ by homogeneity. Explicitly $I_\ell$ has total degree $-2\ell$ including $u$, the moving Euler factor has degree $-2(d+n-3\ell)$, and positions consume $4\ell$ degrees. Together with $2\delta+2j$ this gives $-2$. Thus we can put $u=1$ in each contributing degree. Using the exponential in $h$ divides the pairing by $\delta!$. In a block of size $k$ the position insertion becomes $k\pd(h)$. The exponential formula for partitions with the factor $1/\ell!$ gives the single-structure expression, apart from the signed numerical invariant,
+\begin{equation}\label{connected}
+ [z^\ell][\delta]\exp\left(\frac{Kh-\Lambda h}{2}
+   +\sum_{k\ge1}\frac{z^k}{k!}\int_X J_k(1)\exp(k\pd(h))\right).
+\end{equation}
+Only classes of degree at most four on $X$ are needed in $J_k(1)$. Indeed at a position only $b=3k-3,3k-2,3k-1$ can contribute from $J_{k,b}$ on a zero-dimensional background. The possible numbers in the exponent are linear combinations of $\chi,\sigma,K^2,\Lambda^2,K\Lambda,Kh,\Lambda h,Q(h)$. Since $K^2=q-c$, $\sigma=-7q-c$ and $\chi=11q+c$, this is precisely the form \eqref{weightfun}. We use $2q+v/2$ in place of $v$ as a convenient basis choice. Replacing $[z^\ell]$ by $[z^\xi]z^{K\Lambda/2}$ also gives zero at negative levels. Adding the instanton pairing proves \Cref{master}.
+
+\subsection{The numerical link formula and the count}
+
+For completeness we record how the premise involving links in~\cite[Corollary~1.2]{FLsc} enters the count. In the orientation of a splitting, before the sign for changing the lift, the numerical formula~\cite[(2.9)]{FLsc} is
+\begin{equation}\label{FLnum}
+ \SW_X(\s)\sum_{i+j'+2k=\delta-2m}
+ a_{i,j',k}(q,s,K\Lambda,\Lambda^2,m,\ell)
+ (Kh)^i(\Lambda h)^{j'}Q(h)^k,\qquad a_{i,j',k}=0\quad(k>\ell).
+\end{equation}
+It applies to the pairing with $\delta-2m$ surfaces, $m$ points and $d+n-1-\delta$ copies of the circle class, with all these numbers nonnegative. The coefficients are universal. We verify this form of the pairing for the examples of \Cref{count}. In this subsection $d=-p-3q$ and $n=(p+\Lambda^2-\sigma)/4$ for the given $\mathrm{Spin}^u$ structure.
+
+In fact the calculation is local at any compact regular abelian family disjoint from zero spinors on a standard manifold. We take the link to be the boundary of a small neighborhood as in~\cite[\S2.6]{FLbook}. The class $\bar\mu_c$ of~\cite[\S2.2.4]{FLsc} uses the square of the spinor scalar and hence our effective circle, with a possible common sign from the convention for associated lines. The boundary convention in~\cite[(8.1.17)--(8.1.18)]{FLbook} places the outward normal and then the circle direction before the link orientation. For any lift $w$, the factor comparing this orientation with the standard one is $(-1)^{(w-\Lambda+K)^2/4}$. Thus the standard orientation is the splitting orientation in \eqref{local}, with the lift factor omitted. The condition $d\le\delta$ was used only at the instanton set. Neither this inequality nor the parity choices of \eqref{numbers} occur in the stabilization or diagonal calculation. The splitting line is still of class $\Lambda-K$ and the normal index is \eqref{indrank}. A point insertion adds the factor
+\[
+ -\tfrac14(u-2U_M)^2+\sum_i\pd(\mathrm{pt})_i .
+\]
+Since $b_1=0$, there is no mixed class and \eqref{point} eliminates the positive-dimensional terms separately for each structure. Each block can supply at most one $Q(h)$, and there are at most $\ell$ blocks. On the numerical support $K^2=s$, so $p=(K-\Lambda)^2-4\ell$ and $\delta=i+j'+2k+2m$ also determine $d,n$ and the circle exponent from the arguments and indices of \eqref{FLnum}. In particular the choice of sign for the circle class only changes the coefficients by a universal sign. This proves the numerical formula.
+
+We explain the comparison with the signed count in~\cite[(2.9)]{FLsc}. The free quotient has dimension $2d+2n-1$. On a compact annulus about the split set take the geometric representatives of~\cite[\S\S3.2--3.4]{FLII}, of total codimension $2d+2n-2$. For surfaces we may first take even multiples and then use multilinearity. Take small suitable neighborhoods of the representing surfaces and of the points, with separate small balls for the circle-class representatives. By~\cite[Lemmas~3.15 and 3.17, Corollary~3.18]{FLII}, we can enlarge each geometric support by allowing an ideal point in the corresponding closed neighborhood. More precisely, at every level include the degeneracy locus where the restriction is defined, together with the incidence with that neighborhood. These supports are closed by convergence away from the ideal points. Their common intersection in the free annulus lies in the smooth top stratum. Indeed the level with $k>0$ ideal points loses $6k$ dimensions before the positions are added. The positions can absorb at most $4k$ of the codimension, since at each point of $X$ the neighborhoods meeting there have total constraint codimension at most four. The dimension left on the smooth solution space is at most $1-2k$. This argument applies also to any extra ideal levels included besides the closure of the top stratum in the compactification.
+
+Take a continuous function vanishing precisely on the given fixed family, positive elsewhere and smooth on the open top stratum. Such a function is obtained by a smooth positive approximation to the distance there with relative error tending to zero at its frontier. A sufficiently small positive value regular on both the top stratum and the constrained curve gives a boundary with finitely many transverse intersections. The interval class supported narrowly about that value is the oriented normal class of the boundary. To compare with the cohomological calculation, choose neighborhoods of the respective closed supports whose common intersection in this narrow band lies in disjoint top-stratum coordinate balls about the intersections. Write $A$ for the band and $C_i$ for the closed complement in $A$ of the $i$th such neighborhood. On a compact neighborhood $D_i$ of the union of $C_i$ and the coordinate balls the $i$th class is the ordinary bundle class, since the union avoids the corresponding ideal incidence. It has the geometric relative lift over $(D_i,C_i)$. A lift over $(A,C_i)$ exists by vanishing on $C_i$. The difference of the two lifts on $(D_i,C_i)$ comes from the connecting map on $H^{d_i-1}(C_i)$, with $d_i$ the degree of the class. Subtracting the connecting image of the same element for $(A,C_i)$ gives the required agreement. The product with the interval class now computes precisely the local intersection multiplicities, as in~\cite[Lemma~4.2]{Gu}. Its independence of the small boundary identifies the same pairing on a link obtained from gluing charts as in~\cite[Definition~8.1.3]{FLbook}.
+
+Consider now $X_q$ from \Cref{count}. The class $w_2(X_q)$ is nonzero on the free part by \eqref{seriesexample} and primitivity of $t$. It has no torsion lift. Also, every flat $\SO(3)$ bundle on $X_q$ lifts to $\mathrm{SU}(2)$, since the generator of a representation of $\Z/3$ has a lift whose cube is the identity. Thus for every good class in the sense of~\cite[Definition~2.2.1 and \S2.6]{FLbook} the flat and reducible instantons are excluded at generic metric. This includes every structure used in~\cite[(3.1)]{FLsc}, with $\Lambda=0$, $w_2(\mathfrak t)=w_2(X_q)$ and $p=4n-8q$. At each of our four determinants the level is $2q-n$ whenever nonnegative.
+
+One can also check the blowup convention for a lift which is not good, described after~\cite[Definition~2.2.1]{FLbook}. As in~\cite[Lemma~10.6.2]{FLbook}, for the exceptional sphere $e$ with dual $E$ take $\widetilde w=w+E$, $\widetilde p=p-1$ and keep $\Lambda$. The new lift is good. The Dirac index is unchanged, $d$ increases by one and one inserts the additional surface $e$. The extension of determinant $K+(2k-1)E$ has level $\ell-k(k-1)$. By~\cite[Corollary~1]{FrB} and \eqref{point} only $k=0,1$ can give a nonzero numerical invariant, equal to the original one. Polarizing the surface polynomial in \eqref{FLnum} on the blowup with one argument $e$ gives the stated form in the original variables for these pairings. Indeed $\Lambda e=Q(h,e)=0$ for $h$ from the base, so the extra argument must occur in a determinant factor, and the bound on powers of $Q(h)$ is unchanged.
+
+Consequently the numerical link identities \eqref{FLnum} hold in the count argument even though the integral support has only two sign orbits. Hypothesis~2.5 of~\cite{FLsc} concerns parametrizations of neighborhoods by specific gluing maps. The intrinsic boundary calculation determines the pairings independently of the existence of those parametrizations.
+
+\section{Determination of the universal series}\label{sec:calibration}
+
+Make the change of variable
+\begin{equation}\label{change}
+ T=z\exp(-2E),\qquad R=\exp(2E),\qquad
+ J=\frac{d\log z}{d\log T},\qquad V=z\exp H .
+\end{equation}
+From now on all series on the right are expressed in $T$. Thus $z=TR$, $V=T+O(T^2)$. Since $2q+v/2=2\xi+2\alpha$, taking the formal residue after the change of variable turns the left side of \Cref{master} into
+\begin{equation}\label{transformed}
+ [T^\xi][\delta]\,JR^\alpha e^{qG+cF+L\Lambda h+NQ(h)}
+ \sum_{\s}\eps(w,K_{\s})\SW_X(\s)\,V^{K_{\s}\Lambda/2}e^{BK_{\s}h}.
+\end{equation}
+This formula applies to Laurent series as well.
+
+\begin{proposition}\label[proposition]{det}
+With $D=1-2T$ the series in \eqref{transformed} satisfy
+\begin{align}
+ G&=0,\qquad e^F=(2B)^{-1},\qquad
+ J=\frac{1-6T}{D},\qquad R=D^2,\qquad 2B=\sqrt{D(1-6T)},\label{det1}\\
+ L&=-D/2,\qquad N=-TD/2,\qquad
+ V+V^{-1}=T^{-1}-4,\qquad V^{-1}-V=2B/T.\label{det2}
+\end{align}
+The square root has constant term one.
+\end{proposition}
+
+\begin{proof}
+For every integer $q\ge2$ take the simply connected example of~\cite[Definition~4.4 and Lemma~4.5]{FLexamples}, with $\chi_h=q$ and $c=3$, and blow it up at $r=c-3$ points, where the new $c$ can be any integer at least five. We recall the data used in~\cite[\S2]{Gu}. The basic classes are
+\[
+ K_{\varepsilon}=\varepsilon_0 K_0+\sum_{a=1}^r\varepsilon_a E_a,\qquad
+ \varepsilon_i=\pm1 ,
+\]
+where $K_0\ne0$ and $E_a$ are the exceptional classes. Their signed coefficients for characteristic $w$ are a common nonzero number times $\prod_{a=0}^r\varepsilon_a$. There is an integral hyperbolic pair $f_1,f_2$ perpendicular to these classes, independent together with $K_0,E_1,\ldots,E_r$, with $Q$ nonzero on the common kernel. The Donaldson formula on these manifolds in the degrees we use is
+\begin{equation}\label{reference}
+ D_X^w(h^\delta)/\delta!=
+ 2^{2-c}[\delta]e^{Q(h)/2}\mathcal S_X^w(h)
+ \qquad(\delta\equiv c\bmod4).
+\end{equation}
+Only the $b_1=0$ formula is used here.
+
+First take $\Lambda=2f_1+2b f_2$. Then $\Lambda K=0$ and $v=8b$. For any $\xi$ we can prescribe this square by taking $b=(\xi+\alpha-q)/2$ whenever $q\equiv \xi+\alpha\bmod2$. For fixed $\xi,\alpha$ this permits infinitely many $q$. The linear forms $z_0=K_0h$, $z_a=E_a h$ and $\Lambda h$, together with $Q(h)$, are algebraically independent. Indeed the linear forms are independent and $Q$ varies along a line in their common kernel. This remains true when we add $4E_1$ to $\Lambda$ and adjust $b$ to keep its square fixed.
+
+Set $\alpha=1$, $\delta=c-2$. Then \eqref{range} holds for $\xi\ge1$, and $\Delta=2$. The coefficient of $z_0\cdots z_r$ in \eqref{transformed} gives
+\[
+ [T^\xi]JR e^{qG+cF}(2B)^{c-2}=0\qquad (\xi\ge1).
+\]
+After the displayed normalization this coefficient is a polynomial in $q,c$. It vanishes for all $c\ge5$ and infinitely many $q$ in the specified parity, hence identically. The constant term is one. Varying $q,c$ now gives
+\begin{equation}\label{firstid}
+ G=0,\qquad e^F=(2B)^{-1},\qquad JR=(2B)^2 .
+\end{equation}
+
+Next take $\alpha=0$, $\delta=c$ and $\xi\ge1$, so $n=\xi$. The pure degree-$c$ polynomial in the $z_a$ in \eqref{reference} is nonzero, as is seen from $\prod_{a=0}^r\sinh z_a$. Comparing it with \eqref{transformed} and using \eqref{firstid} gives
+\[
+ 2^{-c}[T^\xi]J=-2^{\xi-1}2^{2-c}.
+\]
+Thus $J=(1-6T)/(1-2T)$. From $J=1+T R'/R$ and $R(0)=1$ we obtain $R=D^2$ and then the formula for $B$. Comparison of $z_0\cdots z_r$ times $(\Lambda h)^2$ or $Q(h)$ gives, respectively,
+\[
+ [T^\xi]L^2/R=0,\qquad [T^\xi]N/R=-2^{\xi-2}\qquad(\xi\ge1).
+\]
+Thus $L^2/R=1/4$ and $N/R=-T/(2D)$. The constant term $L(0)=-1/2$ fixes the sign of $L$.
+
+It remains to compute $V$. Use $\Lambda=2f_1+2b f_2+4E_1$ so that $K_{\varepsilon}\Lambda/2=-2\varepsilon_1$, and again set $\alpha=1$. The coefficient of $z_0\cdots z_r$ for $\delta=c-2$ gives the first identity below. Omitting $z_1$ and taking $\delta=c-3$ gives the second, since now $\Delta=1$ and $\xi=0$ is allowed. We obtain
+\begin{equation}\label{tails}
+ [T^\xi](V^{-2}+V^2)=0\quad(\xi\ge1),\qquad
+ [T^\xi]\frac{V^{-2}-V^2}{2B}=0\quad(\xi\ge0).
+\end{equation}
+In the second case the missing sign $\varepsilon_1$ comes only from the signed weight. Consequently $T^2(V^{-2}+V^2)=1+aT+b_0T^2$ and $T^2(V^{-2}-V^2)/(2B)=1+eT$. The identity
+\[
+ (1+aT+b_0T^2)^2-(1-8T+12T^2)(1+eT)^2=4T^4
+\]
+gives successively $a=e-4$, $b_0=-2-4e$, $e=-4$. It follows that $(V+V^{-1})^2=(T^{-1}-4)^2$. The leading coefficient fixes the sign, and division of $V^{-2}-V^2$ by $V^{-1}+V$ finishes the proof.
+\end{proof}
+
+\section{Residues and the vanishing theorem}\label{sec:residue}
+
+We continue on the blowup, with $c\ge4$. Put
+\[
+ y=\frac{1-V}{1+V}.
+\]
+This is a local parameter change from $T=0$ to $y=1$. By \Cref{det},
+\begin{align}
+ T&=\frac{1-y^2}{2(3-y^2)},& D&=\frac{2}{3-y^2},&
+ 2B&=Dy,& J&=y^2,\label{yform}\\
+ z&=TD^2=\frac{2(1-y^2)}{(3-y^2)^3},&&&
+ \frac{dT}{T}&=\frac{-4y\,dy}{(1-y^2)(3-y^2)}.\nonumber
+\end{align}
+
+\begin{lemma}\label[lemma]{res}
+For all integers $\alpha\ge0$ the following identity holds as a power series in $h$.
+\begin{equation}\label{atres}
+ [y^{c-4}]\,
+ \frac{(3-y^2)^{c+q-1}}{(1-y^2)^{q+1}}\,z^\alpha
+ \exp\left(-\frac{9(1-y^2)}{2(3-y^2)^2}Q(h)\right)
+ \mathcal S_X^w\left(\frac{3y}{3-y^2}h\right)=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a degree $\delta\ge0$. Choose any $\alpha$ large enough that $\Delta=\delta-c+4\alpha>0$, and take $\Lambda$ divisible by four of sufficiently large positive square. This ensures \eqref{range}. For $a_{\s}=\eps(w,K)\SW_X(\s)$ in a summand indexed by $\s$ with $K=K_{\s}$, \eqref{basicid} and \eqref{transformed} say that the residue at $y=1$ of the following differential is zero.
+\begin{equation}\label{diff}
+ \frac{y^{3-c}D^{\delta-c+2\alpha}T^{-\xi}\,dy}{(1-y^2)(3-y^2)}
+ \sum_{\s}a_{\s} V^{K\Lambda/2}
+ [\delta]\exp\left(\frac{yKh-\Lambda h}{2}
+                        -\frac{1-y^2}{8}Q(h)\right).
+\end{equation}
+Here we extracted $D^\delta$ by homogeneity and omitted a common nonzero constant. This is a rational differential. It is invariant under $y\mapsto-y$ by \eqref{parity}, or directly by pairing conjugate structures, since this involution inverts $V$. The residue at $-1$ is therefore zero as well.
+
+At $y^2=3$ the order is at least $\xi-\delta+c-2\alpha-1\ge0$. At infinity the coefficient of $dy$ is $O(y^{-1-\Delta})$, since the polynomial selected by $[\delta]$ has degree at most $\delta$ in $y$. Thus the residue at zero vanishes. Writing $T(0)=1/6$ for the value at $y=0$, we multiply this residue by $T(0)^\xi$ to obtain a polynomial in $\Lambda$. Indeed at zero both $V$ and $T/T(0)$ have value one, so every coefficient of a fixed order of their powers is polynomial in the exponents. Integral multiples of four of sufficiently large positive square are Zariski dense. This follows by restriction to integral rays in the open positive cone, then by density of rational directions. We can therefore put $\Lambda=0$ in the residue identity.
+
+At $\Lambda=0$, $\xi=q-\alpha$. Restoring $D^\delta$ inside the exponential and replacing $h$ by $3h$ gives precisely the degree-$\delta$ part of \eqref{atres}, up to a nonzero constant independent of $y$. Finally, after division by $z(0)^\alpha$, the left side of \eqref{atres} in that degree is a polynomial in $\alpha$. We established its vanishing for every sufficiently large integer $\alpha$, which gives the assertion for all $\alpha$ and all degrees.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{main}]
+Put $P_i=M_i/i!$ for $i\ge0$ and $P_i=0$ otherwise. In \eqref{atres} we may replace $z^\alpha$ by any polynomial in $z$. The ramification at zero is seen in
+\begin{equation}\label{ramification}
+ \frac{z}{z(0)}=1-\frac{y^4}{3}-\frac{8y^6}{27}+O(y^8).
+\end{equation}
+For $r=\lfloor(c-4)/4\rfloor,\ldots,0$ in that order, use $(z/z(0)-1)^r$ and set $i=c-6-4r$. We will show that $P_i$ and $P_{i+2}$ vanish. At this step all lower indices of the required parity vanish by induction, and the other parity vanishes by \eqref{parity}.
+
+After removing the leading constant times $y^{4r}$, the remaining coefficient to be taken is that of $y^{i+2}$. The factor from \eqref{ramification} has quadratic coefficient $8r/9$ relative to its constant term. For the first quotient in \eqref{atres} the corresponding coefficient is $(2q-c+4)/3$. The exponential has constant term $\exp(-Q(h)/2)$ and relative quadratic coefficient $Q(h)/6$. Also $3y/(3-y^2)=y(1+y^2/3+O(y^4))$. Thus the identity becomes
+\begin{equation}\label{twomoments}
+ P_{i+2}(h)+\left(\frac{Q(h)}6+\frac{6(q-1)-4r}{9}\right)P_i(h)=0 .
+\end{equation}
+If $i<0$ this already proves the step. For $i\ge0$, separating homogeneous degrees proves it unless $q=1+2r/3$.
+
+In the exceptional case let $\square_Q$ be the constant-coefficient second order operator given by the inverse intersection matrix. Since $K^2=s$ on the numerical support,
+\[
+ \square_Q P_{i+2}=sP_i,\qquad
+ \square_Q(Q P_i)=(2b_2+4i)P_i+Q\,sP_{i-2}.
+\]
+The last term is zero by induction. Contracting \eqref{twomoments} now gives
+\[
+ (3s+b_2+2i)P_i=0.
+\]
+Using $b_2=2b^+-\sigma$, $b^+=2q-1+b_1$ and $\sigma=-7q-c$, the factor is
+\[
+ 14(q-1)+2b_1-8r=\tfrac43r+2b_1.
+\]
+It is positive, since $r=b_1=0$ in this case would imply $b^+=1$. This proves the step also in the exceptional case. The last step gives all the required moments on the blowup.
+
+For an arbitrary $X$ with a nonzero numerical invariant, blow up once, writing $e$ for the exceptional curve and $E$ for its dual. By~\cite[Corollary~1]{FrB} and \eqref{point} the only extensions with nonzero numerical invariant have determinant $K\pm E$ and both have the original invariant. In fact an extension with determinant $K+(2k+1)E$ has dimension $d_{\s}-k(k+1)$ and, when this is nonnegative, its numerical invariant equals the original one in the point convention of~\cite{FrB}. The characteristic lift $w+E$ gives opposite signs to the two extensions. Hence for $h$ pulled from $X$,
+\[
+ \mathcal S_{X\#\ov{\mathbb{CP}}^2}^{w+E}(h+t e)
+       =2\sinh(t)\mathcal S_X^w(h).
+\]
+The blowup increases $c$ by one. Taking the coefficient linear in $t$ gives the required vanishing on $X$. The cases $c<4$ with integral $q$ and the identically zero numerical invariant need no argument.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were developed with OpenAI's Codex under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{HLW26}
+\raggedright
+\bibitem[Fee00]{Feehan}
+P.~M.~N.~Feehan, Generic metrics, irreducible rank-one $\mathrm{PU}(2)$ monopoles, and transversality, \emph{Comm. Anal. Geom.} \textbf{8} (2000), 905--967, arXiv:math/9809001.
+
+\bibitem[FL01a]{FLI}
+P.~M.~N.~Feehan and T.~G.~Leness, $\mathrm{PU}(2)$ monopoles and links of top-level Seiberg--Witten moduli spaces, \emph{J. Reine Angew. Math.} \textbf{538} (2001), 57--133, arXiv:math/0007190.
+
+\bibitem[FL01b]{FLII}
+P.~M.~N.~Feehan and T.~G.~Leness, $\mathrm{PU}(2)$ monopoles. II. Top-level Seiberg--Witten moduli spaces and Witten's conjecture in low degrees, \emph{J. Reine Angew. Math.} \textbf{538} (2001), 135--212, arXiv:dg-ga/9712005.
+
+\bibitem[FL15]{FLexamples}
+P.~M.~N.~Feehan and T.~G.~Leness, Witten's conjecture for many four-manifolds of simple type, \emph{J. Eur. Math. Soc.} \textbf{17} (2015), 899--923, arXiv:math/0609530.
+
+\bibitem[FL18]{FLbook}
+P.~M.~N.~Feehan and T.~G.~Leness, An $\SO(3)$-monopole cobordism formula relating Donaldson and Seiberg--Witten invariants, \emph{Mem. Amer. Math. Soc.} \textbf{256} (2018), no.~1226, arXiv:math/0203047.
+
+\bibitem[FL19]{FLsc}
+P.~M.~N.~Feehan and T.~G.~Leness, The $\SO(3)$ monopole cobordism and superconformal simple type, \emph{Adv. Math.} \textbf{356} (2019), 106817, arXiv:1408.5307.
+
+\bibitem[Fr05]{FrI}
+K.~A.~Fr{\o}yshov, Monopoles over $4$-manifolds containing long necks, I, \emph{Geom. Topol.} \textbf{9} (2005), 1--93, arXiv:math/0310047.
+
+\bibitem[Fr06a]{FrII}
+K.~A.~Fr{\o}yshov, Monopoles over $4$-manifolds containing long necks, II, arXiv:math/0503197v5 (2006).
+
+\bibitem[Fr06b]{FrB}
+K.~A.~Fr{\o}yshov, A generalized blow-up formula for Seiberg--Witten invariants, arXiv:math/0604242 (2006).
+
+\bibitem[Gu26]{Gu}
+Q.~Gu, Witten's conjecture relating Donaldson and Seiberg--Witten invariants, Hexagon 2612.12505v1 (2026), \url{https://hexagonmath.org/pdf/2612.12505v1}.
+
+\bibitem[HLW26]{HLW}
+S.~He, Z.~Li and J.~Wang, The Seiberg--Witten simple type conjecture, arXiv:2612.19395 (2026).
+
+\bibitem[LM24]{LME}
+F.~Lin and M.~Miller Eismeier, On integral rigidity in Seiberg--Witten theory, arXiv:2409.17884 (2024).
+
+\bibitem[MMP99]{MMP}
+M.~Mari\~no, G.~Moore and G.~Peradze, Superconformal invariance and the geography of four-manifolds, \emph{Comm. Math. Phys.} \textbf{205} (1999), 691--735, arXiv:hep-th/9812055.
+
+\bibitem[Ni15]{Ni}
+Y.~Ni, Fintushel--Stern knot surgery in torus bundles, arXiv:1510.07715 (2015).
+
+\bibitem[RR17]{RR}
+J.~Rasmussen and S.~D.~Rasmussen, Floer simple manifolds and L-space intervals, \emph{Adv. Math.} \textbf{322} (2017), 738--805, arXiv:1508.05900.
+
+\bibitem[Tau01]{Taubes}
+C.~H.~Taubes, The Seiberg--Witten invariants and $4$-manifolds with essential tori, \emph{Geom. Topol.} \textbf{5} (2001), 441--519, arXiv:math/0105209.
+\end{thebibliography}
+\endgroup
+\end{document}
+
