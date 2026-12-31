@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<info title="The fillings and the two tori on the gluing boundary" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="tori">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.32 l
+-0.8 0 l
+-1 -0.32 l
+h
+</path>
+</symbol>
+<layout paper="426 138" origin="0 0" frame="426 138"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<group layer="alpha">
+<path stroke="black" fill="0.94" pen="0.84">
+85 0 0 51 96 68 e
+</path>
+<path stroke="black" fill="white" pen="0.84">
+23 0 0 23 62 68 e
+</path>
+<path stroke="black" pen="0.82" arrow="normal/5.2">
+55.8828 90.1716 m
+61.8754 91.825
+68.282 90.9822
+73.6431 87.8353 c
+</path>
+<text transformations="translations" pos="62 68" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">f-3a</text>
+<text transformations="translations" pos="59 99" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">a</text>
+<path stroke="black" fill="white" pen="0.84">
+23 0 0 23 130 68 e
+</path>
+<path stroke="black" pen="0.82" arrow="normal/5.2">
+123.883 90.1716 m
+129.875 91.825
+136.282 90.9822
+141.643 87.8353 c
+</path>
+<text transformations="translations" pos="130 68" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">f+3b</text>
+<text transformations="translations" pos="127 99" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">b</text>
+<path stroke="black" pen="0.82" arrow="normal/5.2">
+180.871 70.8036 m
+180.144 78.7324
+176.341 86.4497
+169.765 93.3409 c
+</path>
+<text transformations="translations" pos="188 68" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">\lambda</text>
+<text transformations="translations" pos="96 38" stroke="black" type="label" halign="center" valign="center" size="11" style="math">P</text>
+</group>
+<group>
+<path fill="0.88">
+258 55 m
+362 55 l
+362 113 l
+258 113 l
+h
+</path>
+<path stroke="0.47" pen="0.42">
+264 55 m
+260.866 51.8657 l
+</path>
+<path stroke="0.47" pen="0.42">
+271 55 m
+264.209 48.209 l
+</path>
+<path stroke="0.47" pen="0.42">
+278 55 m
+267.552 44.5522 l
+</path>
+<path stroke="0.47" pen="0.42">
+285 55 m
+270.896 40.8955 l
+</path>
+<path stroke="0.47" pen="0.42">
+292 55 m
+274.239 37.2388 l
+</path>
+<path stroke="0.47" pen="0.42">
+299 55 m
+277.582 33.5821 l
+</path>
+<path stroke="0.47" pen="0.42">
+306 55 m
+280.925 29.9254 l
+</path>
+<path stroke="0.47" pen="0.42">
+313 55 m
+284.269 26.2687 l
+</path>
+<path stroke="0.47" pen="0.42">
+320 55 m
+287.612 22.6119 l
+</path>
+<path stroke="0.47" pen="0.42">
+327 55 m
+292 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+334 55 m
+299 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+341 55 m
+306 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+348 55 m
+313 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+355 55 m
+320 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+362 55 m
+327 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+365.343 51.3433 m
+334 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+368.687 47.6866 m
+341 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+372.03 44.0299 m
+348 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+375.373 40.3731 m
+355 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+378.716 36.7164 m
+362 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+382.06 33.0597 m
+369 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+385.403 29.403 m
+376 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+388.746 25.7463 m
+383 20 l
+</path>
+<path stroke="0.47" pen="0.42">
+392.09 22.0896 m
+390 20 l
+</path>
+<path stroke="0.32" dash="[3 2.25] 0" pen="0.6">
+258 113 m
+290 78 l
+</path>
+<path stroke="0.32" dash="[3 2.25] 0" pen="0.6">
+290 20 m
+290 78 l
+</path>
+<path stroke="0.32" dash="[3 2.25] 0" pen="0.6">
+394 78 m
+290 78 l
+</path>
+<path stroke="black" pen="0.83">
+258 55 m
+362 55 l
+</path>
+<path stroke="black" pen="0.83">
+258 55 m
+258 113 l
+</path>
+<path stroke="black" pen="0.83">
+258 55 m
+290 20 l
+</path>
+<path stroke="black" pen="0.83">
+258 113 m
+362 113 l
+</path>
+<path stroke="black" pen="0.83">
+362 113 m
+362 55 l
+</path>
+<path stroke="black" pen="0.83">
+290 20 m
+394 20 l
+</path>
+<path stroke="black" pen="0.83">
+362 55 m
+394 20 l
+</path>
+<path stroke="black" pen="0.83">
+394 20 m
+394 78 l
+</path>
+<path stroke="black" pen="0.83">
+394 78 m
+362 113 l
+</path>
+<path stroke="black" pen="0.86" arrow="normal/5.45">
+258 78.2 m
+258 87.48 l
+</path>
+<path stroke="black" pen="0.86" arrow="normal/5.45">
+270.8 41 m
+275.92 35.4 l
+</path>
+<path stroke="black" pen="0.86" arrow="normal/5.45">
+311.664 55 m
+328.304 55 l
+</path>
+<text transformations="translations" pos="251 84" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">p_2\mapsto\lambda</text>
+<text transformations="translations" pos="266 35.05" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">-\mu\mapsto f</text>
+<text transformations="translations" pos="326.536 64.7" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">p_1\mapsto u</text>
+</group>
+</page>
+</ipe>

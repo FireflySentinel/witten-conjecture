@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<info title="Framed balls at the two ends of a change of weight" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="balls">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.32 l
+-0.8 0 l
+-1 -0.32 l
+h
+</path>
+</symbol>
+<layout paper="407 140" origin="0 0" frame="407 140"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<group layer="alpha">
+<path stroke="black" fill="0.92" pen="0.92">
+49 0 0 49 59 77 e
+</path>
+<path fill="black">
+1.85 0 0 1.85 30 85 e
+</path>
+<text transformations="translations" pos="30 76" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_1</text>
+<path fill="black">
+1.85 0 0 1.85 45 79 e
+</path>
+<text transformations="translations" pos="45 89" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_2</text>
+<path fill="black">
+1.85 0 0 1.85 82 74 e
+</path>
+<text transformations="translations" pos="83 65" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_3</text>
+<text transformations="translations" pos="59 12" stroke="black" type="label" halign="center" valign="center" size="10.6" style="math">\lambda=0</text>
+</group>
+<group>
+<path stroke="0.12" dash="[3.5 2.35] 0" pen="0.81">
+49 0 0 49 203 77 e
+</path>
+<path stroke="black" pen="0.73" arrow="normal/5.35">
+222.25 106.231 m
+237.1 128.78 l
+</path>
+<text transformations="translations" pos="241.1 127.78" stroke="black" type="label" valign="center" size="10.5" style="math">\mathbf n</text>
+<path stroke="black" fill="0.92" pen="0.92">
+21.5 0 0 21.5 182 82 e
+</path>
+<path stroke="black" fill="0.92" pen="0.92">
+17.5 0 0 17.5 226 72 e
+</path>
+<path fill="black">
+1.85 0 0 1.85 174 85 e
+</path>
+<text transformations="translations" pos="174 76" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_1</text>
+<path fill="black">
+1.85 0 0 1.85 189 79 e
+</path>
+<text transformations="translations" pos="189 89" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_2</text>
+<path fill="black">
+1.85 0 0 1.85 226 74 e
+</path>
+<text transformations="translations" pos="227 65" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_3</text>
+<text transformations="translations" pos="203 12" stroke="black" type="label" halign="center" valign="center" size="10.6" style="math">0&lt;\lambda&lt;1</text>
+</group>
+<group>
+<path stroke="black" fill="0.92" pen="0.92">
+21.5 0 0 21.5 326 82 e
+</path>
+<path stroke="black" fill="0.92" pen="0.92">
+17.5 0 0 17.5 370 72 e
+</path>
+<path fill="black">
+1.85 0 0 1.85 318 85 e
+</path>
+<text transformations="translations" pos="318 76" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_1</text>
+<path fill="black">
+1.85 0 0 1.85 333 79 e
+</path>
+<text transformations="translations" pos="333 89" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_2</text>
+<path fill="black">
+1.85 0 0 1.85 370 74 e
+</path>
+<text transformations="translations" pos="371 65" stroke="black" type="label" halign="center" valign="center" size="10" style="math">x_3</text>
+<text transformations="translations" pos="347 12" stroke="black" type="label" halign="center" valign="center" size="10.6" style="math">\lambda=1</text>
+</group>
+</page>
+</ipe>

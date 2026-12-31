@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<info title="The relative circle and the projective line over the corner" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="corner">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.32 l
+-0.8 0 l
+-1 -0.32 l
+h
+</path>
+</symbol>
+<layout paper="408 117" origin="0 0" frame="408 117"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<group layer="alpha">
+<path stroke="black" pen="0.82">
+34 0 0 10 43 58 e
+</path>
+<path fill="black">
+2.15 0 0 2.15 58.64 49.1208 e
+</path>
+<text transformations="translations" pos="58.64 36.1208" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">\psi_2-\psi_1</text>
+</group>
+<path stroke="black" pen="0.65" arrow="normal/5.6">
+129 58 m
+95 58 l
+</path>
+<group>
+<path stroke="black" pen="0.78">
+160 28 m
+160 88 l
+</path>
+<path stroke="black" pen="0.78">
+228 28 m
+228 88 l
+</path>
+<path stroke="0.25" dash="[2.8 2] 0" pen="0.64">
+228 28 m
+228 33.5228
+212.778 38
+194 38 c
+175.222 38
+160 33.5228
+160 28 c
+</path>
+<path stroke="black" pen="1.1">
+160 28 m
+160 22.4772
+175.222 18
+194 18 c
+212.778 18
+228 22.4772
+228 28 c
+</path>
+<path stroke="black" pen="1.1">
+34 0 0 10 194 88 e
+</path>
+<path stroke="black" pen="1.37">
+209.64 19.1208 m
+209.64 79.1208 l
+</path>
+<path fill="black">
+1.84 0 0 1.84 209.64 79.1208 e
+</path>
+<path fill="black">
+1.84 0 0 1.84 209.64 19.1208 e
+</path>
+<text transformations="translations" pos="152 88" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">\theta=0</text>
+<text transformations="translations" pos="152 28" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">\theta=\pi/2</text>
+</group>
+<path stroke="black" pen="0.65" arrow="normal/5.6">
+246 58 m
+271 58 l
+</path>
+<group>
+<path stroke="black" pen="0.78">
+40 0 0 40 328 58 e
+</path>
+<path stroke="0.28" dash="[2.8 2] 0" pen="0.58">
+368 58 m
+368 63.5228
+350.091 68
+328 68 c
+305.909 68
+288 63.5228
+288 58 c
+</path>
+<path stroke="black" pen="0.74">
+288 58 m
+288 52.4772
+305.909 48
+328 48 c
+350.091 48
+368 52.4772
+368 58 c
+</path>
+<path stroke="black" pen="1.36">
+328 98 m
+338.162 94
+346.4 76.116
+346.4 49.1208 c
+346.4 31.9333
+338.162 18
+328 18 c
+</path>
+<path fill="black">
+2.18 0 0 2.18 328 98 e
+</path>
+<path fill="black">
+2.18 0 0 2.18 328 18 e
+</path>
+<text transformations="translations" pos="340 103" stroke="black" type="label" valign="center" size="10.5" style="math">[l_1,0]</text>
+<text transformations="translations" pos="340 13" stroke="black" type="label" valign="center" size="10.5" style="math">[0,l_2]</text>
+</group>
+</page>
+</ipe>

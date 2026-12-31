@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<info title="Interface parameters for three nested systems" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="weights">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.32 l
+-0.8 0 l
+-1 -0.32 l
+h
+</path>
+</symbol>
+<layout paper="402 147" origin="0 0" frame="402 147"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path layer="alpha" stroke="0.54" pen="0.52">
+45 48 m
+145 48 l
+</path>
+<path stroke="0.54" pen="0.52">
+287 48 m
+321 48 l
+</path>
+<path stroke="0.54" pen="0.52">
+45 73 m
+145 73 l
+</path>
+<path stroke="0.54" pen="0.52">
+270 73 m
+338 73 l
+</path>
+<path stroke="0.54" pen="0.52">
+45 98 m
+145 98 l
+</path>
+<path stroke="0.54" pen="0.52">
+253 98 m
+355 98 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+70 123 m
+70 23 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+270 123 m
+304 23 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+95 123 m
+95 23 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+304 123 m
+304 23 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+120 123 m
+120 23 l
+</path>
+<path stroke="0.19" dash="[3 2.4] 0" pen="0.65">
+338 123 m
+304 23 l
+</path>
+<path stroke="black" pen="0.8">
+45 23 m
+45 123 l
+145 123 l
+145 23 l
+</path>
+<path stroke="black" pen="2.15">
+45 23 m
+145 23 l
+</path>
+<path stroke="black" pen="0.8">
+304 23 m
+236 123 l
+372 123 l
+304 23 l
+</path>
+<path fill="black">
+2.55 0 0 2.55 304 23 e
+</path>
+<path stroke="black" pen="0.62" arrow="normal/5.5">
+192.5 73 m
+220.5 73 l
+</path>
+<text transformations="translations" pos="95 11" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">\lambda_2=0</text>
+<text transformations="translations" pos="95 134" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">\lambda_2=1</text>
+<text transformations="translations" pos="38 73" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">\lambda_1=0</text>
+<text transformations="translations" pos="152 73" stroke="black" type="label" valign="center" size="10.5" style="math">\lambda_1=1</text>
+<text transformations="translations" pos="304 134" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">t_2=0</text>
+<text transformations="translations" pos="261 73" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">t_0=0</text>
+<text transformations="translations" pos="347 73" stroke="black" type="label" valign="center" size="10.5" style="math">t_1=0</text>
+<text transformations="translations" pos="231 127" stroke="black" type="label" halign="right" valign="center" size="10.5" style="math">i_1</text>
+<text transformations="translations" pos="377 127" stroke="black" type="label" valign="center" size="10.5" style="math">i_0</text>
+<text transformations="translations" pos="304 11" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">i_2</text>
+</page>
+</ipe>

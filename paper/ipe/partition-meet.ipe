@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<info title="Three partitions with the same meet over two separated groups" author="Qiyuan Gu"/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="partitions">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.32 l
+-0.8 0 l
+-1 -0.32 l
+h
+</path>
+</symbol>
+<layout paper="442 105" origin="0 0" frame="442 105"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<group layer="alpha">
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 36 62 e
+</path>
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 106 62 e
+</path>
+<path stroke="black" pen="0.98">
+26 70 m
+46 70 l
+</path>
+<path stroke="black" pen="0.98">
+106 70 m
+106 53 l
+</path>
+<path stroke="black" pen="0.98">
+46 70 m
+106 70 l
+</path>
+<path fill="black">
+1.97 0 0 1.97 26 70 e
+</path>
+<text transformations="translations" pos="26 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">1</text>
+<path fill="black">
+1.97 0 0 1.97 46 70 e
+</path>
+<text transformations="translations" pos="46 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">2</text>
+<path fill="black">
+1.97 0 0 1.97 36 53 e
+</path>
+<text transformations="translations" pos="36 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">3</text>
+<path fill="black">
+1.97 0 0 1.97 106 70 e
+</path>
+<text transformations="translations" pos="106 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">4</text>
+<path fill="black">
+1.97 0 0 1.97 106 53 e
+</path>
+<text transformations="translations" pos="106 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">5</text>
+<text transformations="translations" pos="71 14" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">-I_{\{1,2,4,5\}}I_{\{3\}}</text>
+</group>
+<group>
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 186 62 e
+</path>
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 256 62 e
+</path>
+<path stroke="black" pen="0.98">
+176 70 m
+196 70 l
+</path>
+<path stroke="black" pen="0.98">
+256 70 m
+256 53 l
+</path>
+<path stroke="black" pen="0.98">
+186 53 m
+256 53 l
+</path>
+<path fill="black">
+1.97 0 0 1.97 176 70 e
+</path>
+<text transformations="translations" pos="176 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">1</text>
+<path fill="black">
+1.97 0 0 1.97 196 70 e
+</path>
+<text transformations="translations" pos="196 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">2</text>
+<path fill="black">
+1.97 0 0 1.97 186 53 e
+</path>
+<text transformations="translations" pos="186 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">3</text>
+<path fill="black">
+1.97 0 0 1.97 256 70 e
+</path>
+<text transformations="translations" pos="256 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">4</text>
+<path fill="black">
+1.97 0 0 1.97 256 53 e
+</path>
+<text transformations="translations" pos="256 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">5</text>
+<text transformations="translations" pos="221 14" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">-I_{\{1,2\}}I_{\{3,4,5\}}</text>
+</group>
+<group>
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 336 62 e
+</path>
+<path stroke="0.36" fill="0.943" dash="[2.7 2] 0" pen="0.63">
+27.75 0 0 27.75 406 62 e
+</path>
+<path stroke="black" pen="0.98">
+326 70 m
+346 70 l
+</path>
+<path stroke="black" pen="0.98">
+406 70 m
+406 53 l
+</path>
+<path fill="black">
+1.97 0 0 1.97 326 70 e
+</path>
+<text transformations="translations" pos="326 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">1</text>
+<path fill="black">
+1.97 0 0 1.97 346 70 e
+</path>
+<text transformations="translations" pos="346 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">2</text>
+<path fill="black">
+1.97 0 0 1.97 336 53 e
+</path>
+<text transformations="translations" pos="336 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">3</text>
+<path fill="black">
+1.97 0 0 1.97 406 70 e
+</path>
+<text transformations="translations" pos="406 79.1" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">4</text>
+<path fill="black">
+1.97 0 0 1.97 406 53 e
+</path>
+<text transformations="translations" pos="406 43.9" stroke="black" type="label" halign="center" valign="center" size="10.15" style="math">5</text>
+<text transformations="translations" pos="371 14" stroke="black" type="label" halign="center" valign="center" size="10.5" style="math">2I_{\{1,2\}}I_{\{3\}}I_{\{4,5\}}</text>
+</group>
+</page>
+</ipe>
