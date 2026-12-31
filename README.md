@@ -21,11 +21,3 @@ Here $K_{\mathfrak s}=c_1(\mathfrak s)$, $Q_X$ is the intersection form, and $c(
 ## Basic classes and torsion
 
 Distinct $\mathrm{Spin}^c$ structures can give the same exponential in the series. [Theorem 1.2](paper/donaldson-series.tex#L84) determines which exponents survive after their coefficients are added. The paper gives a projective surface on which cancellation removes a nonzero real cohomology class.
-
-## Superconformal simple type and the number of basic classes
-
-The [companion paper](paper/superconformal.pdf) proves the superconformal simple type conjecture of Mariño, Moore and Peradze for closed four-manifolds with $b^+>1$ and arbitrary first Betti number.
-
-[Theorem 1.3](paper/superconformal.tex#L122) shows how torsion affects the count of basic classes. For every even $q\geq 6$, the examples have $H_1(X;\mathbb Z)=\mathbb Z/3$, $\chi_h=q$ and $c_1^2=0$. The proposed lower bound is $q/2$ pairs, yet there are exactly two. Their contributions cancel completely in real cohomology. The bound holds whenever the real Seiberg–Witten series is nonzero.
-
-[LaTeX source](paper/superconformal.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25808951)
